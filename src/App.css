@@ -31,6 +31,9 @@ body {
 
 /* Authenticated workspace: the existing pages and feature components share one visual system. */
 .app-shell {
+  --balance-column-width: 320px;
+  --app-column-gap: 36px;
+  --app-inline-padding: 40px;
   --canvas: #f7f8fa;
   --soft: #f0f2f5;
   --ink: #0f172a;
@@ -52,13 +55,14 @@ body {
 .app-shell button, .app-shell a { -webkit-tap-highlight-color: transparent; }
 .app-shell :is(button, a):focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .app-layout {
+  position: relative;
   display: flex;
   align-items: flex-start;
-  gap: 36px;
+  gap: var(--app-column-gap);
   max-width: 1440px;
   min-height: calc(100dvh - 72px);
   margin-left: 248px;
-  padding: 0 40px 64px;
+  padding: 32px var(--app-inline-padding) 64px;
 }
 .app-layout > :is(main, section) { flex: 1; min-width: 0; }
 .app-topnav {
@@ -111,8 +115,10 @@ body {
 .sidebar-account { text-align: left; margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 12px; background: #e8ebef; }
 .sidebar-account strong { font-size: 12px; font-weight: 500; }
 .sidebar-account small { font-size: 12px; color: var(--muted); }
-.page-topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; margin-bottom: 28px; }
-.page-topbar h1 { font-size: 28px; font-weight: 600; }
+.page-topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 32px; }
+.page-topbar h1, .profile-page-title { font-size: 32px; line-height: 1.25; font-weight: 600; margin: 0; }
+.profile-page-title { margin-bottom: 32px; }
+.group-expenses-page > .page-topbar { margin-bottom: 16px; }
 .back-to-groups { color: var(--muted); font-size: 13px; }
 .back-to-groups:hover { color: var(--accent); }
 .page-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
@@ -191,14 +197,14 @@ body {
 .expense-actions { width: 32px; flex-shrink: 0; }
 .all-transactions-link { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px; margin: 8px 0 4px; border-radius: 8px; font-size: 12px; color: var(--accent); background: #f7f8fa; }
 .all-transactions-link:hover { background: #edf5f1; }
-.balance-summary-column { width: 320px; flex-shrink: 0; align-self: stretch; position: relative; padding: 92px 0 64px 24px; margin-bottom: -64px; border-left: 1px solid #e2e5e9; }
+.balance-summary-column { width: var(--balance-column-width); flex-shrink: 0; align-self: stretch; position: relative; padding: 92px 0 64px 24px; margin-bottom: -64px; border-left: 1px solid #e2e5e9; }
 .balance-summary-column > section { position: sticky; top: 100px; }
 .balance-summary-column .balance-list { display: flex; flex-direction: column; }
 .balance-summary-column .balance-groups .friends-balances > .balance-list { gap: 16px; }
 .mobile-balance-summary { display: none; }
-.group-page-heading, .activity-page-heading { margin: 4px 0 36px; }
-.group-page-heading h1, .activity-page-heading h1 { font-size: 32px; font-weight: 600; margin: 6px 0; }
-.group-page-heading > p:last-child, .activity-page-heading > p:last-child { color: var(--muted); font-size: 13px; }
+.group-page-heading, .activity-page-heading { margin: 0 0 32px; }
+.group-page-heading h1, .activity-page-heading h1 { font-size: 32px; line-height: 1.25; font-weight: 600; margin: 0; }
+.group-page-heading > p:last-child, .activity-page-heading > p:last-child { margin-top: 8px; color: var(--muted); font-size: 13px; }
 .group-page-heading > p > span { margin: 0 6px; }
 .pagination-actions { display: flex; justify-content: center; padding: 20px 0; }
 .pagination-actions button { color: var(--accent); font-size: 12px; }
@@ -216,10 +222,9 @@ body {
   .dashboard-content .group-card-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 1279px) {
+  .app-shell { --balance-column-width: 280px; --app-column-gap: 24px; --app-inline-padding: 28px; }
   .app-topnav { padding-right: 28px; padding-left: 28px; }
-  .app-layout { gap: 24px; padding-right: 28px; padding-left: 28px; }
   .dashboard-columns { grid-template-columns: 1fr; }
-  .balance-summary-column { width: 280px; }
   .page-topbar { flex-wrap: wrap; }
 }
 @media (max-width: 1023px) {
@@ -228,7 +233,7 @@ body {
   .mobile-balance-summary .balance-list { grid-template-columns: 1fr; }
 }
 @media (max-width: 767px) {
-  .app-layout { display: block; margin-left: 0; padding: 0 20px 104px; }
+  .app-layout { display: block; margin-left: 0; padding: 24px 20px 104px; }
   .app-topnav { margin-left: 0; padding: 16px 20px; height: auto; flex-wrap: wrap; gap: 16px; }
   .topnav-brand { display: flex; align-items: center; gap: 10px; width: 100%; }
     .app-brand { font-size: 22px; }
@@ -236,7 +241,7 @@ body {
   .mobile-navigation { display: flex; position: fixed; bottom: 0; left: 0; right: 0; z-index: 46; background: var(--soft); border-top: 1px solid rgb(15 23 42 / 5%); padding: 10px 12px max(10px, env(safe-area-inset-bottom)); gap: 8px; }
   .mobile-navigation > :is(a, button) { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; flex: 1; padding: 4px 0; min-width: 0; border-radius: 10px; color: #58635f; font-size: 10px; }
   .mobile-navigation > .active { color: #00796f; font-weight: 600; }
-  .page-topbar { gap: 20px; margin-bottom: 24px; min-height: auto; padding-top: 6px; }
+  .page-topbar h1, .profile-page-title { font-size: 28px; }
   .page-actions { width: 100%; }
   .page-actions button { flex: 1 1 0; width: 0; min-width: 0; height: 44px; border-radius: 12px; padding: 0 10px; font-size: 12px; }
   .dashboard-content { padding-top: 0; }
@@ -268,9 +273,9 @@ body {
 .group-contributions .group-card-footer { display: none; }
 
 .group-member-count { margin-top: 3px; color: var(--muted); font-size: 12px; }
-.groups-page-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 8px 0 32px; }
-.groups-page-heading h1 { font-size: 32px; font-weight: 600; }
-.groups-page-heading p { color: var(--muted); font-size: 13px; margin-top: 4px; }
+.groups-page-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 0 0 32px; }
+.groups-page-heading h1 { font-size: 32px; line-height: 1.25; font-weight: 600; margin: 0; }
+.groups-page-heading p { color: var(--muted); font-size: 13px; margin-top: 8px; }
 .groups-page-heading > .create-group-trigger { color: white; background: var(--accent); border-radius: 12px; padding: 10px 16px; white-space: nowrap; }
 .groups-overview-page .group-card-grid { gap: 20px; }
 .new-group-card { text-align: center; border: 1px dashed #d8e0dd; border-radius: 14px; margin-top: 24px; padding: 36px 20px; }
@@ -280,17 +285,28 @@ body {
 
 .group-contributions .contribution-heading > span { display: none; }
 
-@media (min-width: 1280px) {
+@media (min-width: 1024px) {
+  .app-layout:has(.dashboard-content, .recent-activity-page, .groups-overview-page, .group-expenses-page)::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: calc(var(--app-inline-padding) + var(--balance-column-width) - 1px);
+    width: 1px;
+    background: #e2e5e9;
+    pointer-events: none;
+  }
+  .app-layout:has(.recent-activity-page, .groups-overview-page, .group-expenses-page) > .balance-summary-column { border-left-color: transparent; }
   .app-layout > main:has(.dashboard-content) { align-self: stretch; display: flex; flex-direction: column; }
   .dashboard-content {
     flex: 1;
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 3fr);
-    gap: 32px;
+    grid-template-columns: minmax(0, 1fr) var(--balance-column-width);
+    gap: var(--app-column-gap);
     align-items: start;
   }
   .dashboard-content > .dashboard-columns { display: contents; }
-  .dashboard-content > .balance-overview { grid-column: 2; grid-row: 1 / span 2; align-self: stretch; border-left: 1px solid #e2e5e9; padding: 68px 0 64px 24px; margin-top: -68px; margin-bottom: -64px; }
+  .dashboard-content > .balance-overview { grid-column: 2; grid-row: 1 / span 2; align-self: stretch; border-left: 1px solid transparent; padding: 0 0 64px 24px; margin-bottom: -64px; }
   .dashboard-content .net-balance-card { position: sticky; top: 100px; }
   .dashboard-content .dashboard-groups { grid-column: 1; grid-row: 1; }
   .dashboard-content .dashboard-activity { grid-column: 1; grid-row: 2; }
@@ -362,5 +378,4 @@ body {
 }
 @media (min-width: 1024px) {
   .dashboard-content .net-balance-card { margin-bottom: 0; }
-  .app-layout:has(.dashboard-content) .page-topbar { min-height: 48px; margin-bottom: 8px; }
 }

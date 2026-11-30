@@ -20,7 +20,7 @@ interface RouteObject {
 type RoutesObject = (userInfo: boolean) => RouteObject[];
 
 const routeObject: RoutesObject = (userInfo) => [
-  { id:1, path: "/", element: <LandingPage /> },
+  { id:1, path: "/", element: userInfo ? <Navigate to="/dashboard" replace /> : <LandingPage /> },
   { id:2, path: "/login", element: userInfo ? <Navigate to="/dashboard" /> : <Login /> },
   { id:3, path: "/signup", element: userInfo ? <Navigate to="/dashboard" /> : <SignUp /> },
   { id:4, path: "/dashboard", element: userInfo ? <Dashboard /> : <Navigate to="/login" /> },

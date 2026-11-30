@@ -39,7 +39,7 @@ function RecentActivityPage() {
 
   return (
     <section className="w-full recent-activity-page">
-      <header className="activity-page-heading"><p className="eyebrow">Your shared story</p><h1>Recent Activity</h1><p>A clear view of what’s been shared.</p></header>
+      <header className="activity-page-heading"><h1>Recent Activity</h1><p>A clear view of what’s been shared.</p></header>
       <ExpenseList expenses={expensesArray} showGroupName isLoading={isLoading} emptyMessage="Your shared expenses will appear here." />
       {pageError && <p role="alert">Unable to load more activity. Please try again.</p>}
       {hasMore && <div className="pagination-actions">

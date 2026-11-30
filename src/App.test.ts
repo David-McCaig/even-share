@@ -3,6 +3,9 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom/server';
 import { expect, test, vi } from 'vitest';
 import App from './App';
+import { Navigate } from 'react-router';
+import routeObject from './routesObject';
+import LandingPage from './Pages/LandingPage';
 
 const session = vi.hoisted(() => ({ initializing: true, user: null as null | { email: string } }));
 vi.mock('./features/authentication/hooks/useSignedinDispatchUserInfo', () => ({ useSignedinDispatchUserInfo: () => session.initializing }));
@@ -19,6 +22,16 @@ vi.mock('./Pages/DashboardPage', () => ({ default: () => 'Dashboard page' }));
 vi.mock('./Pages/GroupExpensePage', () => ({ default: () => 'Requested group page' }));
 vi.mock('./Pages/RecentActivityPage', () => ({ default: () => 'Requested activity page' }));
 vi.mock('./Pages/ProfilePage', () => ({ default: () => null }));
+
+test('redirects logged-in visitors from the root to the dashboard without adding history', () => {
+  expect(routeObject(true).find(route => route.path === '/')?.element)
+    .toEqual(createElement(Navigate, { to: '/dashboard', replace: true }));
+});
+
+test('shows the landing page at the root for logged-out visitors', () => {
+  expect(routeObject(false).find(route => route.path === '/')?.element)
+    .toEqual(createElement(LandingPage));
+});
 
 for (const [path, content] of [['/group/travel', 'Requested group page'], ['/recentactivity', 'Requested activity page']]) {
   test(`waits for authentication at ${path}, then renders the requested page`, () => {
