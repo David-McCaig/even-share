@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { RowsSkeleton } from "./Skeleton";
 import { useAppSelector } from "../hooks/reduxTypeScriptHooks";
 import { selectUser } from "../features/authentication/userSlice";
@@ -15,6 +16,7 @@ interface ExpenseListProps {
   isLoading?: boolean;
   emptyMessage: string;
   className?: string;
+  pagination?: ReactNode;
 }
 
 export default function ExpenseList({
@@ -23,6 +25,7 @@ export default function ExpenseList({
   showGroupName = false,
   isLoading = false,
   emptyMessage,
+  pagination,
   className = "expense-list",
 }: ExpenseListProps) {
   const user = useAppSelector(selectUser);
@@ -76,6 +79,9 @@ export default function ExpenseList({
             {emptyMessage}
           </p>
         )
+      )}
+      {pagination && (
+        <div className="expense-list-pagination">{pagination}</div>
       )}
     </div>
   );

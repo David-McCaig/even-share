@@ -89,26 +89,32 @@ function Index() {
           groupId={id}
           isLoading={firstPageFetching && !groupExpensesData}
           emptyMessage="No expenses yet. Add the first one to get started."
+          pagination={
+            <>
+              <div className="pagination-skeleton">
+                {isFetching && (
+                  <RowsSkeleton count={2} label="Loading more expenses…" />
+                )}
+              </div>
+              {pageError && (
+                <p role="alert">
+                  Unable to load more expenses. Please try again.
+                </p>
+              )}
+              {hasMore && (
+                <div className="pagination-actions">
+                  <Button
+                    variant="ghost"
+                    onClick={showMore}
+                    disabled={isFetching}
+                  >
+                    {isFetching ? "Loading..." : "Show more"}
+                  </Button>
+                </div>
+              )}
+            </>
+          }
         />
-      }
-      pagination={
-        <>
-          <div className="pagination-skeleton">
-            {isFetching && (
-              <RowsSkeleton count={2} label="Loading more expenses…" />
-            )}
-          </div>
-          {pageError && (
-            <p role="alert">Unable to load more expenses. Please try again.</p>
-          )}
-          {hasMore && (
-            <div className="pagination-actions">
-              <Button variant="ghost" onClick={showMore} disabled={isFetching}>
-                {isFetching ? "Loading..." : "Show more"}
-              </Button>
-            </div>
-          )}
-        </>
       }
     />
   );

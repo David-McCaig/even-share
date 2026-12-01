@@ -738,6 +738,9 @@ body {
 .group-page-heading > p > span {
   margin: 0 6px;
 }
+.expense-list-pagination {
+  grid-column: 1 / -1;
+}
 .pagination-actions {
   display: flex;
   justify-content: center;

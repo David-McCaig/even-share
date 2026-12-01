@@ -56,28 +56,34 @@ function RecentActivityPage() {
           showGroupName
           isLoading={firstPageFetching && !recentActivity}
           emptyMessage="Your shared expenses will appear here."
+          pagination={
+            <>
+              <div className="pagination-skeleton">
+                {isFetching && (
+                  <RowsSkeleton count={2} label="Loading more expenses…" />
+                )}
+              </div>
+              {pageError && (
+                <p role="alert">
+                  Unable to load more activity. Please try again.
+                </p>
+              )}
+              {hasMore && (
+                <div className="pagination-actions">
+                  <Button
+                    variant="ghost"
+                    onClick={showMore}
+                    disabled={isFetching}
+                  >
+                    {isFetching ? "Loading..." : "Show more"}
+                  </Button>
+                </div>
+              )}
+            </>
+          }
         />
       }
       balance={<BalanceSummary />}
-      pagination={
-        <>
-          <div className="pagination-skeleton">
-            {isFetching && (
-              <RowsSkeleton count={2} label="Loading more expenses…" />
-            )}
-          </div>
-          {pageError && (
-            <p role="alert">Unable to load more activity. Please try again.</p>
-          )}
-          {hasMore && (
-            <div className="pagination-actions">
-              <Button variant="ghost" onClick={showMore} disabled={isFetching}>
-                {isFetching ? "Loading..." : "Show more"}
-              </Button>
-            </div>
-          )}
-        </>
-      }
     />
   );
 }

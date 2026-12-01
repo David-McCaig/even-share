@@ -3,11 +3,9 @@ import type { ReactNode } from "react";
 export default function RecentActivityLayout({
   expenses,
   balance,
-  pagination,
 }: {
   expenses: ReactNode;
   balance: ReactNode;
-  pagination?: ReactNode;
 }) {
   return (
     <section className="w-full recent-activity-page">
@@ -16,7 +14,6 @@ export default function RecentActivityLayout({
         <p>A clear view of what’s been shared.</p>
       </header>
       {expenses}
-      {pagination}
       <div className="mobile-balance-summary mt-7">{balance}</div>
       <div className="h-4" />
     </section>

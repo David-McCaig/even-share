@@ -5,13 +5,11 @@ export default function GroupExpenseLayout({
   contributions,
   balance,
   expenses,
-  pagination,
 }: {
   header: ReactNode;
   contributions: ReactNode;
   balance: ReactNode;
   expenses: ReactNode;
-  pagination?: ReactNode;
 }) {
   return (
     <article className="w-full group-expenses-page">
@@ -26,7 +24,6 @@ export default function GroupExpenseLayout({
         </div>
         {expenses}
       </section>
-      {pagination}
     </article>
   );
 }
