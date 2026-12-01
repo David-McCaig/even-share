@@ -58,7 +58,7 @@ const faqs = [
 function Brand({ footer = false }: { footer?: boolean }) {
   return (
     <Link
-      className={`inline-flex items-center shrink-0 text-[24px] ${footer ? "text-white" : "text-[#1e5f52] max-[701px]:text-[22px]"}`}
+      className={`inline-flex items-center shrink-0 text-[24px] ${footer ? "text-white" : "text-[#1e5f52] max-[701px]:text-[20px]"}`}
       to="/"
       aria-label="EvenShare home"
     >
@@ -108,7 +108,7 @@ export default function Landing() {
         Skip to content
       </a>
       <header className="h-[72px] sticky top-[0] z-[20] my-[0] mx-[-24px] py-[0] px-[24px] [border-bottom:1px_solid_#163d340d] bg-[#fffffff0] max-[701px]:h-[72px] max-[701px]:my-[0] max-[701px]:mx-[-18px] max-[701px]:py-[0] max-[701px]:px-[18px] supports-[backdrop-filter:blur(16px)]:bg-[#ffffffc9] supports-[backdrop-filter:blur(16px)]:[-webkit-backdrop-filter:blur(16px)] supports-[backdrop-filter:blur(16px)]:[backdrop-filter:blur(16px)]">
-        <div className="max-w-[1120px] mx-auto h-full flex items-center justify-between gap-[24px] max-[1001px]:max-w-[870px] max-[701px]:gap-[10px]">
+        <div className="max-w-[1120px] mx-auto h-full flex items-center justify-between gap-[24px] max-[1001px]:max-w-[870px] max-[701px]:gap-2">
           <Brand />
           <nav
             className={`flex items-center gap-[34px] [&_a]:!text-[#263c34] [&_a]:!text-[14px] max-[701px]:hidden max-[701px]:absolute max-[701px]:top-[72px] max-[701px]:left-[18px] max-[701px]:right-[18px] max-[701px]:p-[24px] max-[701px]:bg-[white] max-[701px]:[border:1px_solid_#e2eae2] max-[701px]:rounded-[14px] max-[701px]:shadow-[0_10px_20px_#173a2510] max-[701px]:data-[open=true]:flex max-[701px]:data-[open=true]:flex-col max-[701px]:data-[open=true]:gap-[22px]`}
@@ -137,7 +137,7 @@ export default function Landing() {
               FAQs
             </a>
           </nav>
-          <div className="flex items-center gap-[24px] max-[701px]:gap-[14px]">
+          <div className="flex items-center gap-[24px] max-[701px]:gap-1">
             <Link
               className="no-underline text-[#263c34] text-[14px] max-[701px]:hidden"
               to="/login"
@@ -145,13 +145,13 @@ export default function Landing() {
               Log in
             </Link>
             <Link
-              className="no-underline inline-flex items-center justify-center rounded-full py-[11px] px-[21px] text-white bg-[#064d3e] text-[14px] font-medium border border-solid border-[#064d3e] [transition:transform_0.2s,_background_0.2s] hover:bg-[#11644f] hover:[transform:translateY(-2px)] max-[701px]:py-[13px] max-[701px]:px-[17px] max-[701px]:text-[12px]"
+              className="no-underline inline-flex items-center justify-center rounded-full py-[11px] px-[21px] text-white bg-[#064d3e] text-[14px] font-medium border border-solid border-[#064d3e] [transition:transform_0.2s,_background_0.2s] hover:bg-[#11644f] hover:[transform:translateY(-2px)] shrink-0 whitespace-nowrap touch-manipulation max-[701px]:min-h-[44px] max-[701px]:py-2 max-[701px]:px-3 max-[701px]:text-[13px]"
               to="/signup"
             >
               Get started
             </Link>
             <button
-              className="cursor-pointer hidden border-0 bg-none text-[#064d3e] p-[4px] max-[701px]:block"
+              className="cursor-pointer hidden border-0 bg-none text-[#064d3e] p-[4px] shrink-0 touch-manipulation max-[701px]:flex max-[701px]:items-center max-[701px]:justify-center max-[701px]:h-11 max-[701px]:w-11"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen(!menuOpen)}
@@ -190,15 +190,15 @@ export default function Landing() {
             <br className="max-[701px]:hidden" /> Track who paid and what you
             owe, all in one place.
           </p>
-          <div className="flex justify-center gap-[12px] mt-[29px] min-[701px]:mt-6 max-[701px]:gap-[9px]">
+          <div className="flex justify-center gap-[12px] mt-[29px] min-[701px]:mt-6 max-[701px]:gap-3 max-[480px]:flex-col max-[480px]:max-w-[360px] max-[480px]:mx-auto">
             <Link
-              className="no-underline inline-flex items-center justify-center rounded-full py-[15px] px-[25px] text-white bg-[#064d3e] text-[14px] font-medium border border-solid border-[#064d3e] [transition:transform_0.2s,_background_0.2s] hover:bg-[#11644f] hover:[transform:translateY(-2px)] max-[701px]:py-[13px] max-[701px]:px-[17px] max-[701px]:text-[12px]"
+              className="no-underline inline-flex items-center justify-center rounded-full py-[15px] px-[25px] text-white bg-[#064d3e] text-[14px] font-medium border border-solid border-[#064d3e] [transition:transform_0.2s,_background_0.2s] hover:bg-[#11644f] hover:[transform:translateY(-2px)] touch-manipulation max-[701px]:min-h-12 max-[701px]:py-3 max-[701px]:px-5 max-[701px]:text-[14px] max-[480px]:w-full"
               to="/signup"
             >
               Start sharing expenses
             </Link>
             <a
-              className="no-underline inline-flex items-center justify-center rounded-full py-[15px] px-[25px] text-[#064d3e] bg-[transparent] text-[14px] font-medium border border-solid border-[#9bb4aa] [transition:transform_0.2s,_background_0.2s] hover:bg-[#eff5f1] hover:[transform:translateY(-2px)] max-[701px]:py-[13px] max-[701px]:px-[17px] max-[701px]:text-[12px]"
+              className="no-underline inline-flex items-center justify-center rounded-full py-[15px] px-[25px] text-[#064d3e] bg-[transparent] text-[14px] font-medium border border-solid border-[#9bb4aa] [transition:transform_0.2s,_background_0.2s] hover:bg-[#eff5f1] hover:[transform:translateY(-2px)] touch-manipulation max-[701px]:min-h-12 max-[701px]:py-3 max-[701px]:px-5 max-[701px]:text-[14px] max-[480px]:w-full"
               href="#how-it-works"
             >
               See how it works
