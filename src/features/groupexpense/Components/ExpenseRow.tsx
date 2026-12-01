@@ -44,9 +44,7 @@ function ExpenseRow({
               <span aria-hidden="true">·</span>{" "}
             </span>
           )}
-          {paidBy}{" "}
-          <span aria-hidden="true">·</span>{" "}
-          {formattedDate}
+          {paidBy} <span aria-hidden="true">·</span> {formattedDate}
           {expense.settled_up && (
             <span className="expense-settled-pill">Settled</span>
           )}

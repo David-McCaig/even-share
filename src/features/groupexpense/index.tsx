@@ -25,9 +25,12 @@ type UrlParams = {
 function Index() {
   const id = useParams<UrlParams>()?.id;
   const user = useAppSelector(selectUser);
-  const { data: groups, isLoading: groupsLoading } = useFetchUserGroupsQuery(user.email);
-  const group = groups?.find(group => group.id === id);
-  const { currentData: balanceExpenses, isFetching: contributionsFetching } = useFetchExpensesForBalanceSummaryGroupQuery(id);
+  const { data: groups, isLoading: groupsLoading } = useFetchUserGroupsQuery(
+    user.email,
+  );
+  const group = groups?.find((group) => group.id === id);
+  const { currentData: balanceExpenses, isFetching: contributionsFetching } =
+    useFetchExpensesForBalanceSummaryGroupQuery(id);
   const contributions = totalUserExpenses(balanceExpenses) || [];
   useDispatchGroupID(id);
 
@@ -40,8 +43,17 @@ function Index() {
   } = useFetchExpensesForGroupQuery(id);
 
   const [fetchNextPage] = useLazyFetchPaginatedExpensesForGroupQuery();
-  const { expenses: groupExpenses, hasMore, isFetching, error: pageError, showMore } = usePagination(
-    id ?? "", groupExpensesData, request => fetchNextPage(request).unwrap(), fulfilledTimeStamp
+  const {
+    expenses: groupExpenses,
+    hasMore,
+    isFetching,
+    error: pageError,
+    showMore,
+  } = usePagination(
+    id ?? "",
+    groupExpensesData,
+    (request) => fetchNextPage(request).unwrap(),
+    fulfilledTimeStamp,
   );
 
   if (expensesIsError) {
@@ -58,24 +70,47 @@ function Index() {
     <>
       <article className="w-full group-expenses-page">
         <GroupExpenseHeader group={group} isLoading={groupsLoading} />
-        {(balanceExpenses || contributionsFetching) && <div className="group-contributions"><GroupContributionsCard isLoading={contributionsFetching && !balanceExpenses} groupName="Group contributions" contributions={contributions.map(data => ({ name: data.user_expense_name, amount: data.user_expense_amount }))} /></div>}
+        {(balanceExpenses || contributionsFetching) && (
+          <div className="group-contributions">
+            <GroupContributionsCard
+              isLoading={contributionsFetching && !balanceExpenses}
+              groupName="Group contributions"
+              contributions={contributions.map((data) => ({
+                name: data.user_expense_name,
+                amount: data.user_expense_amount,
+              }))}
+            />
+          </div>
+        )}
         <div className="mobile-balance-summary">
           <BalanceSummary />
         </div>
-        <section className="expense-list-section"><div className="section-heading"><h2>Expenses</h2></div>
-          <ExpenseList expenses={groupExpenses} groupId={id} isLoading={firstPageFetching && !groupExpensesData} emptyMessage="No expenses yet. Add the first one to get started." />
+        <section className="expense-list-section">
+          <div className="section-heading">
+            <h2>Expenses</h2>
+          </div>
+          <ExpenseList
+            expenses={groupExpenses}
+            groupId={id}
+            isLoading={firstPageFetching && !groupExpensesData}
+            emptyMessage="No expenses yet. Add the first one to get started."
+          />
         </section>
-        <div className="pagination-skeleton">{isFetching && <RowsSkeleton count={2} label="Loading more expenses…" />}</div>
-        {pageError && <p role="alert">Unable to load more expenses. Please try again.</p>}
-        {hasMore && <div className="pagination-actions">
-          <Button
-            variant="ghost"
-            onClick={showMore}
-            disabled={isFetching}
-          >
-            {isFetching ? "Loading..." : "Show more"}
-          </Button>
-        </div>}
+        <div className="pagination-skeleton">
+          {isFetching && (
+            <RowsSkeleton count={2} label="Loading more expenses…" />
+          )}
+        </div>
+        {pageError && (
+          <p role="alert">Unable to load more expenses. Please try again.</p>
+        )}
+        {hasMore && (
+          <div className="pagination-actions">
+            <Button variant="ghost" onClick={showMore} disabled={isFetching}>
+              {isFetching ? "Loading..." : "Show more"}
+            </Button>
+          </div>
+        )}
       </article>{" "}
     </>
   );

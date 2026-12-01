@@ -27,19 +27,28 @@ function SettleUpExpenseModal() {
   const location = useLocation();
   const [open, setOpen] = useState(false);
   const user = useAppSelector(selectUser);
-  const { data: groups, isLoading: groupsLoading, isError: groupsError } = useFetchUserGroupsQuery(user.email);
+  const {
+    data: groups,
+    isLoading: groupsLoading,
+    isError: groupsError,
+  } = useFetchUserGroupsQuery(user.email);
 
   const { groupId } = useAppSelector((state) => state.groupId.groupId);
-  const [settleGroup, { isLoading: isSettling }] = useSettleGroupExpensesMutation();
+  const [settleGroup, { isLoading: isSettling }] =
+    useSettleGroupExpensesMutation();
 
-  const { balanceArray, balanceError, isLoading, isFetching } = useCalculateBalanceSummary(groupId);
+  const { balanceArray, balanceError, isLoading, isFetching } =
+    useCalculateBalanceSummary(groupId);
 
   const settleUpClick = async () => {
-    const group = groups?.find(group => group.id === groupId);
+    const group = groups?.find((group) => group.id === groupId);
     if (balanceError || isLoading || isFetching || isSettling || !group) return;
     const loadingToast = toast.loading("Settling up expenses");
     try {
-      await settleGroup({ groupId, memberEmails: group.user_group_email }).unwrap();
+      await settleGroup({
+        groupId,
+        memberEmails: group.user_group_email,
+      }).unwrap();
       toast.success("Expenses settled up");
       setOpen(false);
     } catch {
@@ -52,19 +61,29 @@ function SettleUpExpenseModal() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="outline" className="settle-expense-trigger"><CheckCircle2 size={16} aria-hidden="true" /><span>Settle Up</span></Button>
+        <Button variant="outline" className="settle-expense-trigger">
+          <CheckCircle2 size={16} aria-hidden="true" />
+          <span>Settle Up</span>
+        </Button>
       </DialogTrigger>
       {location.pathname == `/group/${groupId}` ? (
         <DialogContent className="sm:max-w-[480px]">
           <DialogHeader>
-            <span className="modal-icon"><CheckCircle2 size={22} aria-hidden="true" /></span>
+            <span className="modal-icon">
+              <CheckCircle2 size={22} aria-hidden="true" />
+            </span>
             <DialogTitle>Settle Up</DialogTitle>
             <DialogDescription>
-              Already paid outside EvenShare? Record the payments below to settle this group’s expenses.
+              Already paid outside EvenShare? Record the payments below to
+              settle this group’s expenses.
             </DialogDescription>
           </DialogHeader>
           <div className="settlement-payments">
-            {balanceError ? <p role="alert">{balanceError}</p> : isLoading ? <RowsSkeleton label="Loading balances…" count={2} /> : balanceArray[0]?.userString !== "All people are settled up" ? (
+            {balanceError ? (
+              <p role="alert">{balanceError}</p>
+            ) : isLoading ? (
+              <RowsSkeleton label="Loading balances…" count={2} />
+            ) : balanceArray[0]?.userString !== "All people are settled up" ? (
               balanceArray?.map((statement, i) => (
                 <div key={i} className="settlement-payment">
                   <div className="settlement-avatars" aria-hidden="true">
@@ -95,8 +114,14 @@ function SettleUpExpenseModal() {
           </div>
 
           <DialogFooter>
-            <DialogClose asChild><Button variant="outline">Cancel</Button></DialogClose>
-            <Button className="modal-primary" disabled={!!balanceError || isLoading || isFetching || isSettling} onClick={settleUpClick}>
+            <DialogClose asChild>
+              <Button variant="outline">Cancel</Button>
+            </DialogClose>
+            <Button
+              className="modal-primary"
+              disabled={!!balanceError || isLoading || isFetching || isSettling}
+              onClick={settleUpClick}
+            >
               {isSettling ? "Saving…" : "Record settlement"}
             </Button>
           </DialogFooter>
@@ -104,14 +129,46 @@ function SettleUpExpenseModal() {
       ) : (
         <DialogContent className="sm:max-w-[480px]">
           <DialogHeader>
-            <span className="modal-icon"><CheckCircle2 size={22} aria-hidden="true" /></span>
+            <span className="modal-icon">
+              <CheckCircle2 size={22} aria-hidden="true" />
+            </span>
             <DialogTitle>Settle Up</DialogTitle>
-            <DialogDescription>Choose a group to review its balances before recording a settlement.</DialogDescription>
+            <DialogDescription>
+              Choose a group to review its balances before recording a
+              settlement.
+            </DialogDescription>
           </DialogHeader>
           <div className="settlement-group-list">
-            {groupsLoading ? <RowsSkeleton label="Loading your groups…" count={3} /> : groupsError ? <p role="alert">Unable to load your groups. Please try again later.</p> : !groups?.length ? <p>Create a group and add shared expenses to get started.</p> : groups.map(group => <Link className="settlement-group-option" key={group.id} to={`/group/${group.id}`}><Users size={20} aria-hidden="true" /><span>{group.user_group_name}<small>{group.user_group_email?.length ?? 0} members</small></span><ArrowRight size={18} aria-hidden="true" /></Link>)}
+            {groupsLoading ? (
+              <RowsSkeleton label="Loading your groups…" count={3} />
+            ) : groupsError ? (
+              <p role="alert">
+                Unable to load your groups. Please try again later.
+              </p>
+            ) : !groups?.length ? (
+              <p>Create a group and add shared expenses to get started.</p>
+            ) : (
+              groups.map((group) => (
+                <Link
+                  className="settlement-group-option"
+                  key={group.id}
+                  to={`/group/${group.id}`}
+                >
+                  <Users size={20} aria-hidden="true" />
+                  <span>
+                    {group.user_group_name}
+                    <small>{group.user_group_email?.length ?? 0} members</small>
+                  </span>
+                  <ArrowRight size={18} aria-hidden="true" />
+                </Link>
+              ))
+            )}
           </div>
-          <DialogFooter><DialogClose asChild><Button variant="outline">Cancel</Button></DialogClose></DialogFooter>
+          <DialogFooter>
+            <DialogClose asChild>
+              <Button variant="outline">Cancel</Button>
+            </DialogClose>
+          </DialogFooter>
         </DialogContent>
       )}
     </Dialog>

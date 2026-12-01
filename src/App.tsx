@@ -19,31 +19,43 @@ function App() {
 
   const location = useLocation();
 
-  const showShell = Boolean(userInfo) || (isInitializing && !["/login", "/signup"].includes(location.pathname));
+  const showShell =
+    Boolean(userInfo) ||
+    (isInitializing && !["/login", "/signup"].includes(location.pathname));
 
   const routesObject = routeObject(userInfo);
 
   return (
-    <div className={showShell ? "app-shell" : "w-full h-full text-primary-font-color"}>
-      {showShell && (
-        <AppHeader isInitializing={isInitializing} />
-      )}
+    <div
+      className={
+        showShell ? "app-shell" : "w-full h-full text-primary-font-color"
+      }
+    >
+      {showShell && <AppHeader isInitializing={isInitializing} />}
 
       <div
         className={
           location.pathname === "/" && !showShell
             ? "m-auto h-full"
-            : showShell ? "app-layout" : "flex m-auto h-full max-w-5xl"
+            : showShell
+              ? "app-layout"
+              : "flex m-auto h-full max-w-5xl"
         }
       >
-        {showShell && (
-          <AppNavigation isInitializing={isInitializing} />
+        {showShell && <AppNavigation isInitializing={isInitializing} />}
+        {isInitializing && showShell ? (
+          <AppLoadingContent pathname={location.pathname} />
+        ) : (
+          <Routes>
+            {routesObject.map((route) => (
+              <Route
+                key={route?.id}
+                path={route?.path}
+                element={route?.element}
+              />
+            ))}
+          </Routes>
         )}
-        {isInitializing && showShell ? <AppLoadingContent pathname={location.pathname} /> : <Routes>
-          {routesObject.map((route) => (
-            <Route key={route?.id} path={route?.path} element={route?.element} />
-          ))}
-        </Routes>}
         {userInfo && !isInitializing && location.pathname !== "/dashboard" && (
           <BalanceSummaryColumn>
             <BalanceSummary />

@@ -8,16 +8,29 @@ import { useFetchExpensesForBalanceSummaryGroupQuery } from "../balanceSummarySl
 
 function BalanceSummaryGroup() {
   const { groupId } = useAppSelector((state) => state.groupId.groupId);
-  const { balanceArray, balanceError, isLoading } = useCalculateBalanceSummary(groupId);
+  const { balanceArray, balanceError, isLoading } =
+    useCalculateBalanceSummary(groupId);
   const { isError } = useFetchExpensesForBalanceSummaryGroupQuery(groupId);
   const user = useAppSelector(selectUser);
   const { data: groups } = useFetchUserGroupsQuery(user.email);
-  const name = groups?.find(group => group.id === groupId)?.user_group_name || "This group";
+  const name =
+    groups?.find((group) => group.id === groupId)?.user_group_name ||
+    "This group";
 
   return (
     <article className="group-balance-summary">
-      <div className="section-heading"><h2>Your Balance</h2></div>
-      <div className="balance-breakdown-list">{balanceError || isError ? <p role="alert">{balanceError || "Unavailable"}</p> : isLoading ? <BalanceGroupsSkeleton groupCount={1} /> : <BalanceGroup name={name} balances={balanceArray} />}</div>
+      <div className="section-heading">
+        <h2>Your Balance</h2>
+      </div>
+      <div className="balance-breakdown-list">
+        {balanceError || isError ? (
+          <p role="alert">{balanceError || "Unavailable"}</p>
+        ) : isLoading ? (
+          <BalanceGroupsSkeleton groupCount={1} />
+        ) : (
+          <BalanceGroup name={name} balances={balanceArray} />
+        )}
+      </div>
     </article>
   );
 }

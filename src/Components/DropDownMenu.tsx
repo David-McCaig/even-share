@@ -16,7 +16,6 @@ interface SelectMenuProps {
 }
 
 function DropDownMenu({ groupOnChange }: SelectMenuProps) {
-  
   const userInfo = useAppSelector(selectUser);
   const userEmail = userInfo?.email;
   const { data, isLoading, isError } = useFetchUserGroupsQuery(userEmail);
@@ -32,7 +31,7 @@ function DropDownMenu({ groupOnChange }: SelectMenuProps) {
       value={selected}
       onChange={(value) => {
         setSelected(value);
-        groupOnChange(value); 
+        groupOnChange(value);
       }}
     >
       {({ open }) => (
@@ -42,7 +41,15 @@ function DropDownMenu({ groupOnChange }: SelectMenuProps) {
             <Listbox.Button className="relative w-full cursor-default rounded-md bg-white py-1.5 pl-3 pr-10 text-left text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 focus:outline-none focus:ring-2 focus:ring-gray-900 sm:text-sm sm:leading-6">
               <span className="flex items-center">
                 <span className="ml-3 block truncate">
-                  {isLoading ? <LoadingSkeleton label="Loading groups…"><Skeleton className="skeleton-title" /></LoadingSkeleton> : isError ? "Unable to load groups" : selected.user_group_name || "Group Name"}
+                  {isLoading ? (
+                    <LoadingSkeleton label="Loading groups…">
+                      <Skeleton className="skeleton-title" />
+                    </LoadingSkeleton>
+                  ) : isError ? (
+                    "Unable to load groups"
+                  ) : (
+                    selected.user_group_name || "Group Name"
+                  )}
                 </span>
               </span>
               <span className="pointer-events-none absolute inset-y-0 right-0 ml-3 flex items-center pr-2">
@@ -67,7 +74,7 @@ function DropDownMenu({ groupOnChange }: SelectMenuProps) {
                     className={({ active }) =>
                       classNames(
                         active ? "bg-gray-900 text-white" : "text-gray-900",
-                        "relative cursor-default select-none py-2 pl-3 pr-9"
+                        "relative cursor-default select-none py-2 pl-3 pr-9",
                       )
                     }
                     value={group}
@@ -79,7 +86,7 @@ function DropDownMenu({ groupOnChange }: SelectMenuProps) {
                           <span
                             className={classNames(
                               selected ? "font-semibold" : "font-normal",
-                              "ml-3 block truncate"
+                              "ml-3 block truncate",
                             )}
                           >
                             {group.user_group_name}
@@ -90,7 +97,7 @@ function DropDownMenu({ groupOnChange }: SelectMenuProps) {
                           <span
                             className={classNames(
                               active ? "text-white" : "text-gray-900",
-                              "absolute inset-y-0 right-0 flex items-center pr-4"
+                              "absolute inset-y-0 right-0 flex items-center pr-4",
                             )}
                           >
                             <CheckIcon className="h-5 w-5" aria-hidden="true" />
