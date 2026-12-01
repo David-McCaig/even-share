@@ -39,7 +39,7 @@ function ExpenseRow({
         {selectExpenseIcon(expense.user_expense_description)}
       </span>
       <div className="expense-description min-w-0 flex-1">
-        <h3 className="text-[13px] font-medium ![font-family:'Geist',sans-serif] !tracking-[-0.01em] [overflow-wrap:anywhere]">
+        <h3 className="text-[13px] font-medium ![font-family:'DM_Sans',sans-serif] !tracking-[-0.01em] [overflow-wrap:anywhere]">
           {expense.user_expense_description}
         </h3>
         <p className="mt-[3px] text-[12px] text-[var(--muted)]">

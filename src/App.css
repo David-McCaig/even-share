@@ -36,7 +36,7 @@ body {
   min-height: 100dvh;
   background: var(--canvas);
   color: var(--ink);
-  font-family: "Geist", sans-serif;
+  font-family: "DM Sans", sans-serif;
   font-size: 14px;
   font-variant-numeric: tabular-nums;
   line-height: 1.55;
@@ -44,9 +44,9 @@ body {
 
 .app-shell h1,
 .app-shell h2,
-.app-shell h3,
-.app-brand {
-  font-family: "Manrope", sans-serif;
+.app-shell h3 {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
   letter-spacing: -0.035em;
 }
 
@@ -81,3 +81,5 @@ body {
   cursor: wait;
   opacity: 0.6;
 }
+
+.app-brand { font-family: "Manrope", sans-serif; letter-spacing: -0.035em; }
