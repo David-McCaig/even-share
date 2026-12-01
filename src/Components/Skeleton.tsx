@@ -21,18 +21,18 @@ export function RowsSkeleton({ label = "Loading expenses…", count = 4 }: { lab
   </LoadingSkeleton>;
 }
 
-export function ContributionDetailsSkeleton() {
+export function ContributionDetailsSkeleton({ compact = false }: { compact?: boolean }) {
   return <>
     <div className="contribution-bar"><Skeleton className="skeleton-contribution-bar" /></div>
     <div className="contribution-legend">
-      {[0, 1, 2].map(index => <span key={index}><i className="skeleton" /><span className="contribution-member"><Skeleton className="skeleton-member-name" /><Skeleton className="skeleton-member-amount" /></span></span>)}
+      {[0, 1, 2].map(index => <span key={index}><i className="skeleton" /><span className={compact ? "contribution-member" : "skeleton-contribution-inline"}><Skeleton className="skeleton-member-name" /><Skeleton className="skeleton-member-amount" /></span></span>)}
     </div>
   </>;
 }
 
 export function PersonalBalanceSkeleton() {
   return <LoadingSkeleton label="Loading your balance…">
-    <div className="skeleton-balance-total"><Skeleton className="skeleton-balance-label" /><Skeleton className="skeleton-balance-amount" /></div>
+    <dl className="balance-totals"><div><dt><Skeleton className="skeleton-balance-label" /></dt><dd><Skeleton className="skeleton-balance-amount" /></dd></div></dl>
   </LoadingSkeleton>;
 }
 
@@ -40,9 +40,9 @@ export function GroupCardsSkeleton({ showBalanceLabel = true }: { showBalanceLab
   return <LoadingSkeleton label="Loading your groups…">
     <div className="group-card-grid">
       {[0, 1].map(index => <div className="contribution-card contribution-card-compact" key={index}>
-        <div className="contribution-heading"><Skeleton className="skeleton-group-title" /><Skeleton className="skeleton-group-icon" /></div>
-        <div className="group-member-count"><Skeleton className="skeleton-member-count" /></div>
-        <ContributionDetailsSkeleton />
+        <div className="contribution-heading"><h3 className="skeleton-group-heading"><Skeleton className="skeleton-group-title" /></h3><span><Skeleton className="skeleton-group-icon" /></span></div>
+        <p className="group-member-count"><Skeleton className="skeleton-member-count" /></p>
+        <ContributionDetailsSkeleton compact />
         <div className="group-personal-balance">
           {showBalanceLabel && <span>Your Balance</span>}
           <PersonalBalanceSkeleton />

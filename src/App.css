@@ -395,15 +395,15 @@ body {
 @keyframes skeleton-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
 @media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
 
-.skeleton-group-title { width: 60%; height: 29px; }
-.skeleton-group-icon { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; }
-.skeleton-member-count { width: 70px; height: 19px; }
+.skeleton-group-heading { width: 60%; min-height: 1.55em; display: flex; align-items: center; }
+.skeleton-group-title { width: 100%; height: 18px; }
+.skeleton-group-icon { width: 18px; height: 18px; flex-shrink: 0; }
+.skeleton-member-count { width: 70px; height: 1.55em; }
 .skeleton-contribution-bar { width: 100%; height: 100%; }
-.skeleton-member-name { width: 42px; height: 14px; }
-.skeleton-member-amount { width: 48px; height: 17px; margin-top: 3px; }
-.skeleton-balance-total { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 28px; }
-.skeleton-balance-label { width: 72px; height: 16px; }
-.skeleton-balance-amount { width: 80px; height: 24px; }
+.skeleton-member-name { width: 42px; max-width: 100%; height: 1.4em; }
+.skeleton-member-amount { width: 48px; max-width: 100%; height: 1.4em; }
+.skeleton-balance-label { width: 72px; height: 1.55em; }
+.skeleton-balance-amount { width: 80px; height: 1.55em; }
 .contribution-details-skeleton, .contribution-details-skeleton > div { display: contents; }
 .sidebar-account > [role="status"] { width: 160px; }
 .app-shell button:disabled { cursor: wait; opacity: .6; }
@@ -421,4 +421,20 @@ body {
 @media (max-width: 767px) {
   :is(.recent-activity-page, .dashboard-activity) .expense-group-meta { display: none; }
   :is(.recent-activity-page, .dashboard-activity) .expense-description p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+
+.skeleton-contribution-inline { display: inline-flex; align-items: center; gap: 4px; min-height: 1.55em; }
+.skeleton-contribution-inline .skeleton { height: 12px; }
+.skeleton-contribution-total { width: 80px; height: 1.55em; }
+.skeleton-contribution-inline .skeleton-member-name { width: 32px; }
+.skeleton-contribution-inline .skeleton-member-amount { width: 40px; }
+
+@media (min-width: 768px) {
+  .contribution-card-compact .skeleton-group-heading { max-width: 180px; }
+  .contribution-card-compact :is(.skeleton-member-count, .skeleton-member-name, .skeleton-member-amount, .skeleton-balance-label, .skeleton-balance-amount) {
+    clip-path: inset(20% 0 round 3px);
+  }
+  .contribution-card-compact .skeleton-balance-amount { width: 72px; }
+  .contribution-card-compact .contribution-legend > span:nth-child(2) .skeleton-member-name { width: 34px; }
+  .contribution-card-compact .contribution-legend > span:nth-child(3) .skeleton-member-name { width: 38px; }
 }

@@ -11,8 +11,8 @@ function GroupContributionsCard({ contributions, groupName, subtitle, personalBa
     <figure className={`contribution-card${compact ? " contribution-card-compact" : ""}`}>
       <div className="contribution-heading"><h3>{groupName}</h3><span aria-hidden="true">{compact ? <GroupIcon size={18} strokeWidth={1.75} /> : "↗"}</span></div>
       {subtitle && <p className="group-member-count">{subtitle}</p>}
-      {!compact && <div className="contribution-total"><span>Unsettled spend</span><strong>{isLoading ? <Skeleton className="skeleton-amount" /> : `$${total.toFixed(2)}`}</strong></div>}
-      {isLoading ? <LoadingSkeleton label="Loading group contributions…" className="contribution-details-skeleton"><ContributionDetailsSkeleton /></LoadingSkeleton> : <>
+      {!compact && <div className="contribution-total"><span>Unsettled spend</span><strong>{isLoading ? <Skeleton className="skeleton-contribution-total" /> : `$${total.toFixed(2)}`}</strong></div>}
+      {isLoading ? <LoadingSkeleton label="Loading group contributions…" className="contribution-details-skeleton"><ContributionDetailsSkeleton compact={compact} /></LoadingSkeleton> : <>
       <div className="contribution-bar" aria-hidden="true">
         {amounts.map((amount, index) => <span key={index} style={{ width: `${total > 0 ? amount / total * 100 : 0}%`, backgroundColor: colors[index % colors.length] }} />)}
       </div>
