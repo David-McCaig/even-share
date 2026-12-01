@@ -25,8 +25,12 @@ function render(signup = false, busy = false) {
 test("login preserves distinct email, Google, and guest actions and exposes errors", () => {
   const html = render();
   expect(html).toContain('type="submit"');
-  expect(html).toContain('type="button" class="auth-button auth-google"');
-  expect(html).toContain('type="button" class="auth-button auth-guest"');
+  expect(html).toMatch(
+    /<button[^>]*type="button"[^>]*>[\s\S]*?Continue with Google<\/button>/,
+  );
+  expect(html).toMatch(
+    /<button[^>]*type="button"[^>]*>Explore with a guest account<\/button>/,
+  );
   expect(html).toContain('autoComplete="current-password"');
   expect(html).toContain('role="alert">Authentication failed');
   expect(html).toContain('href="/signup"');
@@ -38,7 +42,7 @@ test("signup offers account creation with the correct password autofill and logi
   expect(html).toContain('href="/login"');
   expect(html).toContain('aria-busy="true"');
   expect(html).toContain('disabled=""');
-  expect(html).toContain(
-    'type="button" class="auth-button auth-guest" disabled=""',
+  expect(html).toMatch(
+    /<button[^>]*type="button"[^>]*disabled=""[^>]*>Explore with a guest account<\/button>/,
   );
 });
