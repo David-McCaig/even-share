@@ -438,7 +438,7 @@ export default function Landing() {
           data-reveal
         >
           <div>
-            <span className="inline-flex items-center gap-[9px] [font:11px/1.4_'DM_Sans',_sans-serif] tracking-[0.1em] text-[#427263] max-[701px]:text-[9px]">
+            <span className="inline-flex items-center gap-[9px] [font:11px/1.4_'DM_Sans',_sans-serif] tracking-[0.1em] text-[#b9d8cb] max-[701px]:text-[9px]">
               EVERYONE ON THE SAME PAGE
             </span>
             <h2 className="m-[0] font-['Instrument_Serif',_Georgia,_serif] font-normal tracking-[-0.035em] leading-[1.02] text-[clamp(40px,_4.6vw,_61px)] mt-[22px] mx-[0] mb-[32px] max-[701px]:text-[43px]">
