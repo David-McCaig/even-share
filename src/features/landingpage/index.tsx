@@ -162,7 +162,7 @@ export default function Landing() {
         </div>
       </header>
       <main id="main">
-        <section className="max-w-[1120px] mx-auto text-center pt-[58px] max-[1001px]:max-w-[870px] max-[701px]:pt-[35px]">
+        <section className="max-w-[1120px] mx-auto text-center pt-9 max-[1001px]:max-w-[870px] max-[701px]:pt-[35px]">
           <div className="pt-[5px] pr-3 pb-[5px] pl-[5px] border border-[#e6ece7] rounded-[30px] inline-flex items-center gap-[9px] [font:11px/1.4_'DM_Sans',_sans-serif] tracking-[0.1em] text-[#427263] max-[701px]:text-[9px]">
             <span
               className="flex pl-[5px] [&_i:nth-child(2)]:!bg-[#c1d3c5] [&_i:nth-child(3)]:!bg-[#e7bfad]"
@@ -180,7 +180,7 @@ export default function Landing() {
             </span>{" "}
             SHARED PLANS. SIMPLE SPLITS.
           </div>
-          <h1 className="m-[0] font-['Instrument_Serif',_Georgia,_serif] font-normal tracking-[-0.035em] leading-[1.02] text-[clamp(60px,_7.1vw,_94px)] mt-[24px] mx-[0] mb-[22px] max-[701px]:text-[clamp(49px,_10.5vw,_70px)] max-[701px]:mt-[25px]">
+          <h1 className="m-[0] font-['Instrument_Serif',_Georgia,_serif] font-normal tracking-[-0.035em] leading-[1.02] text-[clamp(60px,_7.1vw,_94px)] mt-[24px] mx-[0] mb-[22px] min-[701px]:mt-5 min-[701px]:mb-4 max-[701px]:text-[clamp(49px,_10.5vw,_70px)] max-[701px]:mt-[25px]">
             Share the moments.
             <br />
             Split the <em className="font-normal text-[#568775]">expenses.</em>
@@ -190,7 +190,7 @@ export default function Landing() {
             <br className="max-[701px]:hidden" /> Keep track of shared expenses,
             without keeping score.
           </p>
-          <div className="flex justify-center gap-[12px] mt-[29px] max-[701px]:gap-[9px]">
+          <div className="flex justify-center gap-[12px] mt-[29px] min-[701px]:mt-6 max-[701px]:gap-[9px]">
             <Link
               className="no-underline inline-flex items-center justify-center rounded-full py-[15px] px-[25px] text-white bg-[#064d3e] text-[14px] font-medium border border-solid border-[#064d3e] [transition:transform_0.2s,_background_0.2s] hover:bg-[#11644f] hover:[transform:translateY(-2px)] max-[701px]:py-[13px] max-[701px]:px-[17px] max-[701px]:text-[12px]"
               to="/signup"
@@ -205,7 +205,7 @@ export default function Landing() {
             </a>
           </div>
           <div
-            className="h-[540px] max-w-[940px] mt-[52px] mx-[auto] mb-[0] relative flex justify-center items-end pb-[32px] max-[1001px]:max-w-[790px] max-[701px]:h-[510px] max-[701px]:mt-[35px] max-[701px]:pb-[28px]"
+            className="h-[540px] max-w-[940px] mt-7 mx-[auto] mb-[0] relative flex justify-center items-end pb-[32px] max-[1001px]:max-w-[790px] max-[701px]:h-[510px] max-[701px]:mt-[35px] max-[701px]:pb-[28px]"
             aria-label="Illustrative shared trip expenses"
           >
             <div className="absolute w-[790px] h-[380px] bottom-[25px] rounded-[400px_400px_0_0] bg-[radial-gradient(_ellipse_at_bottom,_#d9e9df_0,_#eff5f0_60%,_#f7faf7_72%_)] border border-solid border-[#edf2ee] max-[701px]:w-[115%] max-[701px]:h-[320px]" />
