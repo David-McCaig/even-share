@@ -4,6 +4,7 @@ import {
   Skeleton,
 } from "../../../Components/Skeleton";
 import type { ReactNode } from "react";
+import GroupCardLayout from "./GroupCardLayout";
 import { Plane, Home, Users } from "lucide-react";
 
 function GroupContributionsCard({
@@ -30,28 +31,20 @@ function GroupContributionsCard({
       ? Home
       : Users;
   return (
-    <figure
-      className={`contribution-card${compact ? " contribution-card-compact" : ""}`}
+    <GroupCardLayout
+      compact={compact}
+      title={groupName}
+      icon={compact ? <GroupIcon size={18} strokeWidth={1.75} /> : "↗"}
+      subtitle={subtitle}
+      total={
+        isLoading ? (
+          <Skeleton className="skeleton-contribution-total" />
+        ) : (
+          `$${total.toFixed(2)}`
+        )
+      }
+      personalBalance={personalBalance}
     >
-      <div className="contribution-heading">
-        <h3>{groupName}</h3>
-        <span aria-hidden="true">
-          {compact ? <GroupIcon size={18} strokeWidth={1.75} /> : "↗"}
-        </span>
-      </div>
-      {subtitle && <p className="group-member-count">{subtitle}</p>}
-      {!compact && (
-        <div className="contribution-total">
-          <span>Unsettled spend</span>
-          <strong>
-            {isLoading ? (
-              <Skeleton className="skeleton-contribution-total" />
-            ) : (
-              `$${total.toFixed(2)}`
-            )}
-          </strong>
-        </div>
-      )}
       {isLoading ? (
         <LoadingSkeleton
           label="Loading group contributions…"
@@ -89,13 +82,7 @@ function GroupContributionsCard({
           </figcaption>
         </>
       )}
-      {personalBalance}
-      {!compact && (
-        <span className="group-card-footer">
-          View group <span aria-hidden="true">→</span>
-        </span>
-      )}
-    </figure>
+    </GroupCardLayout>
   );
 }
 export default GroupContributionsCard;

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import GroupCardLayout from "../features/dashboard/Components/GroupCardLayout";
 
 export function Skeleton({ className = "" }: { className?: string }) {
   return <span aria-hidden="true" className={`skeleton ${className}`} />;
@@ -99,27 +100,22 @@ export function GroupCardsSkeleton({
     <LoadingSkeleton label="Loading your groups…">
       <div className="group-card-grid">
         {[0, 1].map((index) => (
-          <div
-            className="contribution-card contribution-card-compact"
+          <GroupCardLayout
             key={index}
+            compact
+            titleClassName="skeleton-group-heading"
+            title={<Skeleton className="skeleton-group-title" />}
+            icon={<Skeleton className="skeleton-group-icon" />}
+            subtitle={<Skeleton className="skeleton-member-count" />}
+            personalBalance={
+              <div className="group-personal-balance">
+                {showBalanceLabel && <span>Your Balance</span>}
+                <PersonalBalanceSkeleton />
+              </div>
+            }
           >
-            <div className="contribution-heading">
-              <h3 className="skeleton-group-heading">
-                <Skeleton className="skeleton-group-title" />
-              </h3>
-              <span>
-                <Skeleton className="skeleton-group-icon" />
-              </span>
-            </div>
-            <p className="group-member-count">
-              <Skeleton className="skeleton-member-count" />
-            </p>
             <ContributionDetailsSkeleton compact />
-            <div className="group-personal-balance">
-              {showBalanceLabel && <span>Your Balance</span>}
-              <PersonalBalanceSkeleton />
-            </div>
-          </div>
+          </GroupCardLayout>
         ))}
       </div>
     </LoadingSkeleton>
