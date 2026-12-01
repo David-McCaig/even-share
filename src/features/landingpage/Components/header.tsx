@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { useLocation } from "react-router-dom";
 import { useState, useEffect } from "react";
-import evenShare from "../../../assets/icons/output-onlinepngtools.png";
+import EvenShareLogo from "../../../Components/EvenShareLogo";
 import MobileMenu from "./MobileMenu"
 import { Button } from "../../../Components/ui/button";
 
@@ -31,12 +31,8 @@ function Header() {
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Site branding */}
           <div className="shrink-0 mr-4">
-            <Link to="/">
-            <img
-              className="sm:ml-6 w-20 object-contain lg:ml-4"
-              src={evenShare}
-              alt="EvenShare Logo"
-            />
+            <Link to="/" aria-label="EvenShare home" className="inline-flex text-[#1e5f52] text-[24px] max-sm:text-[22px]">
+              <EvenShareLogo />
             </Link>
           </div>
 
