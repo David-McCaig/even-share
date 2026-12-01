@@ -32,11 +32,11 @@ function SettleUpExpenseModal() {
   const { groupId } = useAppSelector((state) => state.groupId.groupId);
   const [settleGroup, { isLoading: isSettling }] = useSettleGroupExpensesMutation();
 
-  const { balanceArray, balanceError, isLoading } = useCalculateBalanceSummary(groupId);
+  const { balanceArray, balanceError, isLoading, isFetching } = useCalculateBalanceSummary(groupId);
 
   const settleUpClick = async () => {
     const group = groups?.find(group => group.id === groupId);
-    if (balanceError || isLoading || isSettling || !group) return;
+    if (balanceError || isLoading || isFetching || isSettling || !group) return;
     const loadingToast = toast.loading("Settling up expenses");
     try {
       await settleGroup({ groupId, memberEmails: group.user_group_email }).unwrap();
@@ -96,7 +96,7 @@ function SettleUpExpenseModal() {
 
           <DialogFooter>
             <DialogClose asChild><Button variant="outline">Cancel</Button></DialogClose>
-            <Button className="modal-primary" disabled={!!balanceError || isLoading || isSettling} onClick={settleUpClick}>
+            <Button className="modal-primary" disabled={!!balanceError || isLoading || isFetching || isSettling} onClick={settleUpClick}>
               {isSettling ? "Saving…" : "Record settlement"}
             </Button>
           </DialogFooter>
