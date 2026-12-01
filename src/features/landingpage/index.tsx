@@ -341,7 +341,7 @@ export default function Landing() {
           className="max-w-[1344px] mx-auto rounded-[30px] py-[80px] px-[20px] bg-[#f1f5f1] text-center max-[701px]:rounded-[22px] max-[701px]:py-[55px] max-[701px]:px-[16px]"
           data-reveal
         >
-          <span className="inline-flex items-center gap-[9px] [font:11px/1.4_'DM_Sans',_sans-serif] tracking-[0.1em] text-[#9ec4b5] max-[701px]:text-[9px]">
+          <span className="inline-flex items-center gap-[9px] [font:11px/1.4_'DM_Sans',_sans-serif] tracking-[0.1em] text-[#427263] max-[701px]:text-[9px]">
             LESS MENTAL MATH. MORE GOOD TIMES.
           </span>
           <h2 className="m-[0] font-['Instrument_Serif',_Georgia,_serif] font-normal tracking-[-0.035em] leading-[1.02] text-[clamp(36px,_4vw,_53px)] mt-[26px] mx-[0] mb-[22px] max-[701px]:text-[36px]">
@@ -349,11 +349,11 @@ export default function Landing() {
             <br />
             Your shared expenses
             <br />
-            <span className="text-[#8a9a8f]">
+            <span className="text-[#64796c]">
               shouldn’t feel like one either.
             </span>
           </h2>
-          <p className="m-[0] text-[#78837b] text-[14px] max-[701px]:text-[12px]">
+          <p className="m-[0] text-[#647069] text-[14px] max-[701px]:text-[12px]">
             No digging through messages. No “I’ll work it out later.”
             <br />
             Just a clear view of what’s shared, and what’s settled.
