@@ -65,7 +65,7 @@ function Profile() {
 
   return (
     <section className="">
-      <h1 className="text-2xl flex justify-center items-center mt-12">
+      <h1 className="profile-page-title">
         Profile
       </h1>
 
