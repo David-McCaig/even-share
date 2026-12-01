@@ -27,13 +27,16 @@ function GroupsPage() {
         isLoading ? (
           <GroupCardsSkeleton />
         ) : isError ? (
-          <p className="empty-state" role="alert">
+          <p
+            className="empty-state py-7 px-4 text-[13px] text-[var(--muted)] [&_h3]:text-[var(--ink)] [&_h3]:font-medium [&_h3]:text-[16px] [&_h3]:mb-1.5 [&_.create-group-trigger]:mt-3"
+            role="alert"
+          >
             Unable to load your groups. Please try again later.
           </p>
         ) : groups?.length ? (
           <GroupCards groups={groups} compact />
         ) : (
-          <div className="empty-state">
+          <div className="empty-state py-7 px-4 text-[13px] text-[var(--muted)] [&_h3]:text-[var(--ink)] [&_h3]:font-medium [&_h3]:text-[16px] [&_h3]:mb-1.5 [&_.create-group-trigger]:mt-3">
             Create your first group to start sharing expenses.
           </div>
         )

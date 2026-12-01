@@ -11,13 +11,18 @@ export default function GroupExpenseHeader({
 }) {
   return (
     <>
-      <div className="page-topbar">
-        <Link to="/groups" className="back-to-groups">
+      <div className="page-topbar flex items-center justify-between gap-4 mb-8 [&_h1]:text-[32px] [&_h1]:leading-[1.25] [&_h1]:font-semibold [&_h1]:m-0 max-[1279px]:flex-wrap max-[767px]:[&_h1]:text-[28px]">
+        <Link
+          to="/groups"
+          className="back-to-groups text-[var(--muted)] text-[13px] [&:hover]:text-[var(--accent)]"
+        >
           <span aria-hidden="true">←</span> Groups
         </Link>
       </div>
-      <header className="group-page-heading">
-        <p className="eyebrow">Shared expenses</p>
+      <header className="group-page-heading [margin:0_0_32px] [&_h1]:text-[32px] [&_h1]:leading-[1.25] [&_h1]:font-semibold [&_h1]:m-0 [&_>_p:last-child]:mt-2 [&_>_p:last-child]:text-[var(--muted)] [&_>_p:last-child]:text-[13px] [&_>_p_>_span]:my-0 [&_>_p_>_span]:mx-1.5 max-[767px]:[&_h1]:text-[28px] max-[767px]:[&_>_p:last-child]:text-[12px]">
+        <p className="eyebrow flex items-center gap-2 text-[11px] text-[var(--muted)] tracking-[0.07em] uppercase font-medium">
+          Shared expenses
+        </p>
         <h1
           aria-busy={isLoading || undefined}
           className={isLoading ? "flex min-h-[1.25em] items-center" : undefined}

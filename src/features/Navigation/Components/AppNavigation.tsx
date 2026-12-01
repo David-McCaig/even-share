@@ -52,11 +52,21 @@ function AppNavigation({
 
   return (
     <>
-      <aside id="app-sidebar" className="app-sidebar" aria-label="Sidebar">
-        <Link to="/dashboard" className="app-brand">
+      <aside
+        id="app-sidebar"
+        className="app-sidebar fixed top-0 bottom-0 left-0 w-[248px] z-[40] flex flex-col [padding:32px_20px_24px] bg-[var(--soft)] [border-right:1px_solid_rgb(15_23_42_/_4%)] [&_>_.app-brand]:py-0 [&_>_.app-brand]:px-3 [&_>_.app-brand]:mb-11 max-[767px]:hidden"
+        aria-label="Sidebar"
+      >
+        <Link
+          to="/dashboard"
+          className="app-brand flex items-center gap-2 text-[#1e5f52] text-[24px] font-semibold tracking-[-0.06em] [&_svg]:text-[#6b9f8e] max-[767px]:text-[22px]"
+        >
           <BarChart3 size={27} strokeWidth={1.7} /> <span>evenshare</span>
         </Link>
-        <nav aria-label="Main navigation" className="sidebar-links">
+        <nav
+          aria-label="Main navigation"
+          className="sidebar-links flex flex-col gap-1.5 [&_>_a]:flex [&_>_a]:items-center [&_>_a]:gap-3 [&_>_a]:py-3 [&_>_a]:px-3.5 [&_>_a]:rounded-[10px] [&_>_a]:text-[#54625e] [&_a]:[transition:background_0.15s,_color_0.15s] [&_a:hover]:bg-[#f2f6f4] [&_a:hover]:text-[#00685f] [&_>_a.active]:bg-[#006c61] [&_>_a.active]:text-[#fff] [&_>_a.active]:font-medium"
+        >
           <NavLink to="/dashboard">
             <LayoutDashboard size={19} />
             Dashboard
@@ -65,14 +75,19 @@ function AppNavigation({
             <History size={19} />
             Recent Activity
           </NavLink>
-          <NavLink to="/groups" className="sidebar-group-heading">
+          <NavLink
+            to="/groups"
+            className="sidebar-group-heading flex items-center gap-3 py-3 px-3.5 rounded-[10px] text-[var(--ink)] mt-2"
+          >
             <Users size={19} />
             <span>Groups</span>
             {!isInitializing && groups && (
-              <span className="nav-count">{groups.length}</span>
+              <span className="nav-count ml-auto text-[var(--muted)] text-[11px]">
+                {groups.length}
+              </span>
             )}
           </NavLink>
-          <div className="sidebar-groups">
+          <div className="sidebar-groups flex flex-col gap-1 [margin:0_0_12px_32px] [&_>_a]:flex [&_>_a]:items-center [&_>_a]:gap-[9px] [&_>_a]:py-2 [&_>_a]:px-2.5 [&_>_a]:text-[12px] [&_>_a]:rounded-[8px] [&_>_a]:text-[var(--muted)] [&_>_a.active]:text-[var(--accent)] [&_>_a.active]:bg-[#edf7f3] [&_>_a.active]:font-medium [&_>_a:nth-child(2n)_.group-dot]:bg-[var(--negative)] [&_.create-group-trigger]:justify-start">
             {(isInitializing || isLoading) && (
               <LoadingSkeleton
                 label="Loading group navigation…"
@@ -92,12 +107,16 @@ function AppNavigation({
             {!isInitializing &&
               groups?.map((group) => (
                 <NavLink key={group.id} to={`/group/${group.id}`}>
-                  <span className="group-dot" />{" "}
+                  <span className="group-dot w-1.5 h-1.5 rounded-full bg-[var(--accent)] shrink-0" />{" "}
                   <span className="truncate">{group.user_group_name}</span>
                 </NavLink>
               ))}
             {isInitializing ? (
-              <button type="button" className="create-group-trigger" disabled>
+              <button
+                type="button"
+                className="create-group-trigger inline-flex items-center justify-center gap-1.5 text-[var(--accent)] font-medium text-[12px] py-2 px-2.5 rounded-[8px] [&:hover]:bg-[#eaf5f1]"
+                disabled
+              >
                 + <span>New Group</span>
               </button>
             ) : (
@@ -106,7 +125,7 @@ function AppNavigation({
           </div>
         </nav>
         {isInitializing ? (
-          <div className="sidebar-account">
+          <div className="sidebar-account text-left mt-auto flex items-center gap-2.5 p-3 rounded-[12px] bg-[#e8ebef] [&_strong]:text-[12px] [&_strong]:font-medium [&_small]:text-[12px] [&_small]:text-[var(--muted)]">
             <LoadingSkeleton label="Loading your account…" className="w-40">
               <Skeleton className="h-[18px] w-[65%] max-w-[220px]" />
               <Skeleton className="mt-2.5 h-3 w-[45%] max-w-[150px]" />
@@ -117,10 +136,10 @@ function AppNavigation({
             <DropdownMenuTrigger asChild>
               <button
                 type="button"
-                className="sidebar-account"
+                className="sidebar-account text-left mt-auto flex items-center gap-2.5 p-3 rounded-[12px] bg-transparent [&_strong]:text-[12px] [&_strong]:font-medium [&_small]:text-[12px] [&_small]:text-[var(--muted)]"
                 aria-label="Open account menu"
               >
-                <span className="user-initial">
+                <span className="user-initial flex items-center justify-center shrink-0 w-[34px] h-[34px] rounded-full bg-[#007e72] text-[white] text-[12px] font-semibold">
                   {(user?.displayName || user?.email || "U")
                     .slice(0, 1)
                     .toUpperCase()}
@@ -146,7 +165,10 @@ function AppNavigation({
           </DropdownMenu>
         )}
       </aside>
-      <nav className="mobile-navigation" aria-label="Mobile navigation">
+      <nav
+        className="mobile-navigation hidden max-[767px]:flex max-[767px]:fixed max-[767px]:bottom-0 max-[767px]:left-0 max-[767px]:right-0 max-[767px]:z-[46] max-[767px]:bg-[var(--soft)] max-[767px]:[border-top:1px_solid_rgb(15_23_42_/_5%)] max-[767px]:[padding:10px_12px_max(10px,_env(safe-area-inset-bottom))] max-[767px]:gap-2 max-[767px]:[&_>_:is(a,_button)]:flex max-[767px]:[&_>_:is(a,_button)]:flex-col max-[767px]:[&_>_:is(a,_button)]:items-center max-[767px]:[&_>_:is(a,_button)]:justify-center max-[767px]:[&_>_:is(a,_button)]:gap-[5px] max-[767px]:[&_>_:is(a,_button)]:flex-1 max-[767px]:[&_>_:is(a,_button)]:py-1 max-[767px]:[&_>_:is(a,_button)]:px-0 max-[767px]:[&_>_:is(a,_button)]:min-w-0 max-[767px]:[&_>_:is(a,_button)]:rounded-[10px] max-[767px]:[&_>_:is(a,_button)]:text-[#58635f] max-[767px]:[&_>_:is(a,_button)]:text-[10px] max-[767px]:[&_>_.active]:text-[#00796f] max-[767px]:[&_>_.active]:font-semibold"
+        aria-label="Mobile navigation"
+      >
         <NavLink to="/dashboard">
           <LayoutDashboard size={21} />
           <span>Dashboard</span>

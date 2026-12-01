@@ -19,7 +19,7 @@ function GroupCards({
 }) {
   const { totalUserExpensesData } = useCreateDataStructureForUserTotals();
   return (
-    <div className="group-card-grid">
+    <div className="group-card-grid grid [grid-template-columns:repeat(2,_minmax(0,_1fr))] gap-3.5 max-[767px]:[grid-template-columns:1fr] max-[767px]:gap-3">
       {groups.map((group) => {
         const contributions = totalUserExpensesData.find(
           (data) => data.id === group.id,
@@ -28,7 +28,7 @@ function GroupCards({
           <Link
             key={group.id}
             to={`/group/${group.id}`}
-            className="group-card-link"
+            className="group-card-link block rounded-[14px] [&:hover_.contribution-card]:[box-shadow:0_4px_20px_-2px_rgb(15_23_42_/_7%)]"
           >
             <GroupContributionsCard
               isLoading={contributions?.isLoading ?? true}
@@ -66,7 +66,7 @@ function PersonalBalance({
   const { isError } = useFetchExpensesForBalanceSummaryGroupQuery(groupId);
   const { owed, owing } = getPersonalBalance(balanceArray);
   return (
-    <div className="group-personal-balance">
+    <div className="group-personal-balance flex flex-col gap-2.5 p-3 mt-4 rounded-[8px] bg-[#f7f8fa] text-[12px] [&_>_span]:text-[var(--muted)]">
       {showLabel && <span>Your Balance</span>}
       {balanceError || isError ? (
         <span role="alert">{balanceError || "Unavailable"}</span>

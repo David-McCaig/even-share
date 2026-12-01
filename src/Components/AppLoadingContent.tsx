@@ -1,3 +1,4 @@
+import SectionHeading from "./SectionHeading";
 import RecentActivityLayout from "./RecentActivityLayout";
 import GroupExpenseLayout from "./GroupExpenseLayout";
 import DashboardLayout from "./DashboardLayout";
@@ -16,14 +17,16 @@ import GroupContributionsCard from "../features/dashboard/Components/GroupContri
 
 function BalanceSummarySkeleton({ group = false }: { group?: boolean }) {
   return (
-    <section className="net-balance-card">
-      <div className="section-heading">
+    <section className="net-balance-card max-[767px]:mb-7">
+      <SectionHeading>
         <h2>Your Balance</h2>
-      </div>
+      </SectionHeading>
       {!group && (
-        <p className="balance-breakdown-description">By group &amp; friend</p>
+        <p className="balance-breakdown-description mt-[-10px] text-[var(--muted)] text-[12px]">
+          By group &amp; friend
+        </p>
       )}
-      <div className="balance-breakdown-list">
+      <div className="balance-breakdown-list flex flex-col gap-7 mt-6">
         <BalanceGroupsSkeleton groupCount={group ? 1 : 2} />
       </div>
     </section>
@@ -39,7 +42,7 @@ export default function AppLoadingContent({ pathname }: { pathname: string }) {
     page = (
       <DashboardLayout
         balance={
-          <div className="balance-overview">
+          <div className="balance-overview mb-10 max-[767px]:mb-7">
             <BalanceSummarySkeleton />
           </div>
         }
@@ -51,7 +54,11 @@ export default function AppLoadingContent({ pathname }: { pathname: string }) {
     page = (
       <GroupsLayout
         createGroup={
-          <button type="button" className="create-group-trigger" disabled>
+          <button
+            type="button"
+            className="create-group-trigger inline-flex items-center justify-center gap-1.5 text-[var(--accent)] font-medium text-[12px] py-2 px-2.5 rounded-[8px] [&:hover]:bg-[#eaf5f1]"
+            disabled
+          >
             + <span>New Group</span>
           </button>
         }
@@ -62,7 +69,9 @@ export default function AppLoadingContent({ pathname }: { pathname: string }) {
   } else if (pathname === "/profile") {
     page = (
       <section className="w-full">
-        <h1 className="profile-page-title">Profile</h1>
+        <h1 className="profile-page-title text-[32px] leading-[1.25] font-semibold m-0 mb-8 max-[767px]:text-[28px]">
+          Profile
+        </h1>
         <form className="px-16">
           <p className="mt-4 font-medium">
             You can update your profile info here
@@ -98,7 +107,7 @@ export default function AppLoadingContent({ pathname }: { pathname: string }) {
         }
         balance={<BalanceSummarySkeleton group />}
         expenses={
-          <div className="expense-list">
+          <div className="expense-list bg-white rounded-[14px] py-2 px-3">
             <RowsSkeleton />
           </div>
         }
@@ -108,7 +117,7 @@ export default function AppLoadingContent({ pathname }: { pathname: string }) {
     page = (
       <RecentActivityLayout
         expenses={
-          <div className="expense-list">
+          <div className="expense-list bg-white rounded-[14px] py-2 px-3">
             <RowsSkeleton />
           </div>
         }

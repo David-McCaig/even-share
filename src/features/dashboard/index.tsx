@@ -29,11 +29,14 @@ function DashBoard() {
         isLoading ? (
           <GroupCardsSkeleton showBalanceLabel={false} />
         ) : isError ? (
-          <p className="empty-state" role="alert">
+          <p
+            className="empty-state py-7 px-4 text-[13px] text-[var(--muted)] [&_h3]:text-[var(--ink)] [&_h3]:font-medium [&_h3]:text-[16px] [&_h3]:mb-1.5 [&_.create-group-trigger]:mt-3"
+            role="alert"
+          >
             Unable to load your groups. Please try again later.
           </p>
         ) : !groups?.length ? (
-          <div className="empty-state">
+          <div className="empty-state py-7 px-4 text-[13px] text-[var(--muted)] [&_h3]:text-[var(--ink)] [&_h3]:font-medium [&_h3]:text-[16px] [&_h3]:mb-1.5 [&_.create-group-trigger]:mt-3">
             <h3>A fresh start for shared expenses</h3>
             <p>Create a group to split a trip, a home, or the everyday.</p>
             <CreateGroupModal />
@@ -44,7 +47,10 @@ function DashBoard() {
       }
       activity={
         activityError && groups?.length ? (
-          <p className="empty-state" role="alert">
+          <p
+            className="empty-state py-7 px-4 text-[13px] text-[var(--muted)] [&_h3]:text-[var(--ink)] [&_h3]:font-medium [&_h3]:text-[16px] [&_h3]:mb-1.5 [&_.create-group-trigger]:mt-3"
+            role="alert"
+          >
             Unable to load activity. Please try again later.
           </p>
         ) : (

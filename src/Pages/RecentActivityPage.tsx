@@ -58,7 +58,7 @@ function RecentActivityPage() {
           emptyMessage="Your shared expenses will appear here."
           pagination={
             <>
-              <div className="pagination-skeleton">
+              <div className="pagination-skeleton [&:empty]:hidden">
                 {isFetching && (
                   <RowsSkeleton count={2} label="Loading more expenses…" />
                 )}
@@ -69,7 +69,7 @@ function RecentActivityPage() {
                 </p>
               )}
               {hasMore && (
-                <div className="pagination-actions">
+                <div className="pagination-actions flex justify-center py-5 px-0 [&_button]:text-[var(--accent)] [&_button]:text-[12px]">
                   <Button
                     variant="ghost"
                     onClick={showMore}

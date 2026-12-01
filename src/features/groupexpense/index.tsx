@@ -91,7 +91,7 @@ function Index() {
           emptyMessage="No expenses yet. Add the first one to get started."
           pagination={
             <>
-              <div className="pagination-skeleton">
+              <div className="pagination-skeleton [&:empty]:hidden">
                 {isFetching && (
                   <RowsSkeleton count={2} label="Loading more expenses…" />
                 )}
@@ -102,7 +102,7 @@ function Index() {
                 </p>
               )}
               {hasMore && (
-                <div className="pagination-actions">
+                <div className="pagination-actions flex justify-center py-5 px-0 [&_button]:text-[var(--accent)] [&_button]:text-[12px]">
                   <Button
                     variant="ghost"
                     onClick={showMore}

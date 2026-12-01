@@ -54,7 +54,10 @@ function GroupContributionsCard({
         </LoadingSkeleton>
       ) : (
         <>
-          <div className="contribution-bar" aria-hidden="true">
+          <div
+            className="contribution-bar flex gap-0.5 h-[5px] rounded-[99px] overflow-hidden bg-[#e2e5e9] [&_>_span]:min-w-0"
+            aria-hidden="true"
+          >
             {amounts.map((amount, index) => (
               <span
                 key={index}
@@ -65,12 +68,12 @@ function GroupContributionsCard({
               />
             ))}
           </div>
-          <figcaption className="contribution-legend">
+          <figcaption className="contribution-legend flex flex-wrap gap-[5px_12px] mt-2.5 text-[12px] text-[#52615e] [&_>_span]:inline-flex [&_>_span]:items-center [&_>_span]:gap-1 [&_>_span]:[overflow-wrap:anywhere] [&_i]:h-1.5 [&_i]:w-1.5 [&_i]:rounded-full [&_i]:shrink-0 max-[767px]:text-[11px]">
             {contributions.map(({ name, amount }, index) => (
               <span key={`${name}-${index}`}>
                 <i style={{ backgroundColor: colors[index % colors.length] }} />
                 {compact ? (
-                  <span className="contribution-member">
+                  <span className="contribution-member flex min-w-0 flex-col leading-[1.4]">
                     <span>{name}</span>
                     <span>${amount.toFixed(2)}</span>
                   </span>

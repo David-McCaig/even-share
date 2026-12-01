@@ -26,7 +26,7 @@ export default function ExpenseList({
   isLoading = false,
   emptyMessage,
   pagination,
-  className = "expense-list",
+  className = "expense-list bg-white rounded-[14px] py-2 px-3",
 }: ExpenseListProps) {
   const user = useAppSelector(selectUser);
   const { data: groups } = useFetchUserGroupsQuery(user.email);
@@ -34,7 +34,9 @@ export default function ExpenseList({
     useDeleteExpenseGroupMutation();
 
   return (
-    <div className={`shared-expense-list ${className}`}>
+    <div
+      className={`shared-expense-list grid [grid-template-columns:max-content_minmax(0,_1fr)_max-content_max-content] gap-x-3 [&_>_.expense-row]:grid [&_>_.expense-row]:[grid-template-columns:subgrid] [&_>_.expense-row]:[grid-column:1_/_-1] [&_>_.empty-state]:[grid-column:1_/_-1] [&_>_[role='status']]:[grid-column:1_/_-1] ${className}`}
+    >
       {expenses.map((expense) => {
         const sourceGroupId = groupId ?? expense.user_group_id;
         const group = groups?.find((group) => group.id === sourceGroupId);
@@ -75,13 +77,18 @@ export default function ExpenseList({
         <RowsSkeleton />
       ) : (
         !expenses.length && (
-          <p className="empty-state" role="status">
+          <p
+            className="empty-state py-7 px-4 text-[13px] text-[var(--muted)] [&_h3]:text-[var(--ink)] [&_h3]:font-medium [&_h3]:text-[16px] [&_h3]:mb-1.5 [&_.create-group-trigger]:mt-3"
+            role="status"
+          >
             {emptyMessage}
           </p>
         )
       )}
       {pagination && (
-        <div className="expense-list-pagination">{pagination}</div>
+        <div className="expense-list-pagination [grid-column:1_/_-1]">
+          {pagination}
+        </div>
       )}
     </div>
   );

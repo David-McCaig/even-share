@@ -1,3 +1,4 @@
+import SectionHeading from "../../../Components/SectionHeading";
 import { BalanceGroupsSkeleton } from "../../../Components/Skeleton";
 import { useCalculateAllBalanceSummary } from "../hooks/useCalculateAllBalanceSummary";
 import type { BalanceSummary } from "../../../types";
@@ -18,13 +19,19 @@ function BalanceSummaryAllGroups({ overview = false }: { overview?: boolean }) {
   );
 
   return (
-    <div className={overview ? "balance-overview" : "balance-groups"}>
-      <section className="net-balance-card">
-        <div className="section-heading">
+    <div
+      className={
+        overview ? "balance-overview mb-10 max-[767px]:mb-7" : "balance-groups"
+      }
+    >
+      <section className="net-balance-card max-[767px]:mb-7">
+        <SectionHeading>
           <h2>Your Balance</h2>
-        </div>
-        <p className="balance-breakdown-description">By group &amp; friend</p>
-        <div className="balance-breakdown-list">
+        </SectionHeading>
+        <p className="balance-breakdown-description mt-[-10px] text-[var(--muted)] text-[12px]">
+          By group &amp; friend
+        </p>
+        <div className="balance-breakdown-list flex flex-col gap-7 mt-6">
           {isLoading ? (
             <BalanceGroupsSkeleton />
           ) : (
@@ -43,7 +50,9 @@ function BalanceSummaryAllGroups({ overview = false }: { overview?: boolean }) {
               ))}
               {!allBalanceSummary.length &&
                 !Object.keys(balanceErrors).length && (
-                  <p className="balance-neutral">No shared balances yet.</p>
+                  <p className="balance-neutral text-[var(--muted)]">
+                    No shared balances yet.
+                  </p>
                 )}
             </>
           )}

@@ -65,7 +65,7 @@ function Profile() {
 
   return (
     <section className="">
-      <h1 className="profile-page-title">
+      <h1 className="profile-page-title text-[32px] leading-[1.25] font-semibold m-0 mb-8 max-[767px]:text-[28px]">
         Profile
       </h1>
 

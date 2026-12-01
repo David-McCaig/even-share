@@ -1,3 +1,4 @@
+import SectionHeading from "../../../Components/SectionHeading";
 import { BalanceGroupsSkeleton } from "../../../Components/Skeleton";
 import { useCalculateBalanceSummary } from "../hooks/useCalculateBalanceSummary";
 import { useAppSelector } from "../../../hooks/reduxTypeScriptHooks";
@@ -19,10 +20,10 @@ function BalanceSummaryGroup() {
 
   return (
     <article className="group-balance-summary">
-      <div className="section-heading">
+      <SectionHeading>
         <h2>Your Balance</h2>
-      </div>
-      <div className="balance-breakdown-list">
+      </SectionHeading>
+      <div className="balance-breakdown-list flex flex-col gap-7 mt-6">
         {balanceError || isError ? (
           <p role="alert">{balanceError || "Unavailable"}</p>
         ) : isLoading ? (
