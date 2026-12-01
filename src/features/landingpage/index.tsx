@@ -21,37 +21,37 @@ const steps = [
     label: "Create a group",
     title: "Good company. One shared space.",
     description:
-      "A weekend away, a place together, or your regular dinner crew. Keep each group's expenses organised in one place.",
+      "Create a group for your trip, household, or regular dinner crew. Add members by email and keep your shared expenses together.",
   },
   {
     label: "Add expenses",
-    title: "You paid. Everyone’s in the loop.",
+    title: "Who paid? All noted.",
     description:
-      "Add what you spent, choose who was involved, and let EvenShare keep track of everyone's share.",
+      "Enter the amount, choose your group, and select who paid. EvenShare works out the balances so you don’t have to.",
   },
   {
     label: "Settle up",
     title: "Clear the balance. Keep the good vibes.",
     description:
-      "See who owes whom at a glance. Pay your friend your usual way, then record the payment so your group stays up to date.",
+      "Check who needs to pay whom. Once everyone has paid using their usual payment method, record the group’s settlement in EvenShare.",
   },
 ];
 const faqs = [
   [
     "What is EvenShare?",
-    "EvenShare is a shared expense tracker. Create groups, add expenses, see who owes whom, and record settlements—all in one place.",
+    "EvenShare helps you track and split group expenses. Keep a record of who paid, see what you owe or are owed, and mark your group’s expenses as settled after everyone has paid.",
   ],
   [
     "Who can I split expenses with?",
-    "Use groups for housemates, holidays, couples, family, or friends. Keep different plans in separate groups so expenses are easy to follow.",
+    "Share expenses with friends, housemates, your partner, or family. Create a group and add members by email, with separate groups for different trips or everyday bills.",
   ],
   [
     "Does EvenShare transfer money?",
-    "No. Send money using your usual payment method, then record the settlement in EvenShare to update your balances.",
+    "No. EvenShare tracks expenses and balances; it doesn’t send money. Make the payments outside the app, then record the group’s settlement once everyone has paid.",
   ],
   [
     "Can I see my expenses across groups?",
-    "Yes. Your dashboard brings your groups and balance summary together, while recent activity helps you follow what's been added.",
+    "Yes. Your dashboard shows your groups, an overall balance summary, and recent expenses. Open a group to see its expenses and balances in more detail.",
   ],
 ];
 
@@ -186,9 +186,9 @@ export default function Landing() {
             Split the <em className="font-normal text-[#568775]">expenses.</em>
           </h1>
           <p className="m-[0] text-[#68736e] text-[17px] max-[701px]:text-[15px] max-[701px]:max-w-[380px] max-[701px]:m-auto">
-            From the first coffee to the last night away.
-            <br className="max-[701px]:hidden" /> Keep track of shared expenses,
-            without keeping score.
+            For trips, household bills, and dinner with friends.
+            <br className="max-[701px]:hidden" /> Track who paid and what you
+            owe, all in one place.
           </p>
           <div className="flex justify-center gap-[12px] mt-[29px] min-[701px]:mt-6 max-[701px]:gap-[9px]">
             <Link
@@ -246,7 +246,7 @@ export default function Landing() {
                 THE BIG PICTURE
               </span>
               <h2 className="m-[0] font-['DM_Sans',_sans-serif] font-medium tracking-[-0.035em] leading-[1.02] text-[23px] mt-[5px] mx-[0] mb-[18px] max-[701px]:text-[21px]">
-                A little more clarity.
+                Your shared expenses.
               </h2>
               <div className="grid [grid-template-columns:1fr_1fr] gap-[12px] [&_>_div:last-child]:!bg-[#f6f5f0]">
                 <div className="bg-[#eef5f0] py-[12px] px-[15px] rounded-[9px]">
@@ -272,21 +272,16 @@ export default function Landing() {
                 [
                   "☕",
                   "Coffee & pastel de nata",
-                  "Alex paid · split with 4",
+                  "Alex paid · 4 people",
                   "€18.00",
                 ],
                 [
                   "⌂",
                   "Our home for the weekend",
-                  "You paid · split with 4",
+                  "You paid · 4 people",
                   "€240.00",
                 ],
-                [
-                  "♧",
-                  "Dinner by the water",
-                  "Mia paid · split with 4",
-                  "€86.00",
-                ],
+                ["♧", "Dinner by the water", "Mia paid · 4 people", "€86.00"],
               ].map(([icon, title, detail, amount]) => (
                 <div
                   className="flex gap-[10px] items-center py-[12px] px-[0] [border-top:1px_solid_#edf1ed]"
@@ -356,10 +351,10 @@ export default function Landing() {
           <p className="m-[0] text-[#647069] text-[14px] max-[701px]:text-[12px]">
             No digging through messages. No “I’ll work it out later.”
             <br />
-            Just a clear view of what’s shared, and what’s settled.
+            See who paid, what you owe, and what’s settled.
           </p>
           <div className="inline-flex items-center gap-[11px] text-[12px] rounded-[30px] bg-[#e3ebe3] mt-[29px] py-[12px] px-[22px] max-[701px]:text-[10px] max-[701px]:py-[10px] max-[701px]:px-[15px]">
-            <CheckCheck size={20} /> A little less admin. A lot more together.
+            <CheckCheck size={20} /> Less admin. More time together.
           </div>
         </section>
         <section
@@ -379,9 +374,9 @@ export default function Landing() {
               </h2>
             </div>
             <p className="m-[0] text-[#68736e] text-[14px] pb-[5px] max-[701px]:mt-[20px]">
-              All the details in one place.
+              Create a group. Add your expenses.
               <br />
-              So you can get back to the good part.
+              Check your balances when it’s time to settle up.
             </p>
           </div>
           <div
@@ -450,12 +445,12 @@ export default function Landing() {
                 [
                   Users,
                   "Keep groups organised",
-                  "A separate space for every trip, home, and plan.",
+                  "Keep trips, household bills, and everyday costs in separate groups.",
                 ],
                 [
                   Plus,
-                  "Add the little things",
-                  "Log shared costs while they're still fresh.",
+                  "Keep track of who paid",
+                  "Add an expense and choose the group member who covered it.",
                 ],
                 [
                   Wallet,
@@ -465,7 +460,7 @@ export default function Landing() {
                 [
                   CheckCheck,
                   "Make settling simple",
-                  "Record payments and keep balances up to date.",
+                  "Pay outside the app, then record your group’s settlement.",
                 ],
               ].map(([Icon, title, description]) => {
                 const FeatureIcon = Icon as typeof Users;
@@ -492,7 +487,7 @@ export default function Landing() {
               <Plane size={23} />
             </div>
             <p className="m-[0] text-[11px] text-[#8d9991] mt-[5px] mx-[0] mb-[22px]">
-              Everyone's share. Beautifully clear.
+              Who owes what, all in one place.
             </p>
             {[
               ["J", "Jamie", "is owed €84.50", "positive"],
@@ -531,15 +526,15 @@ export default function Landing() {
               More “same again?”
             </h2>
             <p className="m-[0] text-[#68736e] text-[15px] max-w-[400px] max-[701px]:text-[14px]">
-              Check your balance, pay your friend, and record it. EvenShare
-              keeps the details together so the next plan starts with a clean
-              slate.
+              See who needs to pay whom without piecing together receipts and
+              messages. Make the payments your usual way, then record the
+              group’s settlement in EvenShare.
             </p>
             <Link
               className="mt-7 no-underline inline-flex items-center justify-center rounded-full py-[15px] px-[25px] text-white bg-[#064d3e] text-[14px] font-medium border border-solid border-[#064d3e] [transition:transform_0.2s,_background_0.2s] hover:bg-[#11644f] hover:[transform:translateY(-2px)] max-[701px]:py-[13px] max-[701px]:px-[17px] max-[701px]:text-[12px]"
               to="/signup"
             >
-              Find your fair share
+              Start sharing expenses
             </Link>
           </div>
         </section>
@@ -552,10 +547,10 @@ export default function Landing() {
             A LITTLE MORE CLARITY
           </span>
           <h2 className="m-[0] font-['Instrument_Serif',_Georgia,_serif] font-normal tracking-[-0.035em] leading-[1.02] text-[clamp(40px,_4.6vw,_61px)] mt-[19px] mx-[0] mb-[14px] max-[701px]:text-[45px]">
-            Glad you asked.
+            Frequently asked questions.
           </h2>
           <p className="m-[0] text-[#68736e] text-[14px]">
-            A few things to know before you get together.
+            A few things to know before you get started.
           </p>
           <div className="text-left max-w-[700px] mt-[48px] mx-[auto] mb-[0] [&_summary::-webkit-details-marker]:!hidden [&_details[open]_summary_svg]:![transform:rotate(45deg)] max-[701px]:mt-[30px]">
             {faqs.map(([question, answer]) => (
