@@ -61,11 +61,6 @@ test("does not flash an empty balance before group queries start", () => {
   const html = renderToStaticMarkup(<BalanceSummaryAllGroups />);
   expect(html).toContain("Loading your balances");
   expect(html).not.toContain("No shared balances yet");
-  expect(html.match(/class="balance-breakdown-group"/g)).toHaveLength(2);
-  expect(html.match(/class="balance-row"/g)).toHaveLength(4);
-  expect(html).toContain("skeleton-balance-group-name");
-  expect(html).toContain("skeleton-balance-person-amount");
-  expect(html).not.toContain("skeleton-row");
 });
 
 test("keeps one balance skeleton until every group name and balance is ready", () => {

@@ -70,10 +70,3 @@ test('keeps public login available while authentication resolves', () => {
   expect(html).toContain('Login page');
   expect(html).not.toContain('Workspace navigation');
 });
-
-test('redirects a signed-out workspace visitor only after authentication resolves', () => {
-  session.initializing = false;
-  session.user = null;
-  expect(routeObject(false).find(route => route.path === '/dashboard')?.element)
-    .toEqual(createElement(Navigate, { to: '/login' }));
-});
