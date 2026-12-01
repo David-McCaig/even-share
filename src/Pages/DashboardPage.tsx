@@ -1,14 +1,5 @@
-import PageHeader from "../Components/PageHeader";
-import Dashboard from "../features/dashboard/index"
+import Dashboard from "../features/dashboard/index";
 
-function DashboardPage() {
-  
-  return (
-    <main className="w-full bg-primary">
-      <PageHeader currentPage="Dashboard" />
-      <Dashboard/>
-    </main>
-  );
+export default function DashboardPage() {
+  return <Dashboard />;
 }
-
-export default DashboardPage;

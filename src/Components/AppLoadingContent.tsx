@@ -1,5 +1,5 @@
-import { Link } from "react-router-dom";
-import PageHeader from "./PageHeader";
+import DashboardLayout from "./DashboardLayout";
+import GroupsLayout from "./GroupsLayout";
 import {
   GroupCardsSkeleton,
   RowsSkeleton,
@@ -35,60 +35,27 @@ export default function AppLoadingContent({ pathname }: { pathname: string }) {
 
   if (dashboard) {
     page = (
-      <main className="w-full">
-        <PageHeader currentPage="Dashboard" />
-        <div className="dashboard-content">
+      <DashboardLayout
+        balance={
           <div className="balance-overview">
             <BalanceSummarySkeleton />
           </div>
-          <div className="dashboard-columns">
-            <section className="dashboard-groups">
-              <div className="section-heading">
-                <h2>Active Groups</h2>
-                <Link to="/groups">View all</Link>
-              </div>
-              <GroupCardsSkeleton showBalanceLabel={false} />
-            </section>
-            <section className="dashboard-activity">
-              <div className="section-heading">
-                <h2>Recent Activity</h2>
-                <Link to="/recentactivity">View all</Link>
-              </div>
-              <div className="activity-card">
-                <RowsSkeleton />
-                <Link className="all-transactions-link" to="/recentactivity">
-                  See all transactions <span aria-hidden="true">→</span>
-                </Link>
-              </div>
-            </section>
-          </div>
-        </div>
-      </main>
+        }
+        groups={<GroupCardsSkeleton showBalanceLabel={false} />}
+        activity={<RowsSkeleton />}
+      />
     );
   } else if (pathname === "/groups") {
     page = (
-      <main className="groups-overview-page">
-        <header className="groups-page-heading">
-          <div>
-            <h1>Groups</h1>
-            <p>Your shared groups</p>
-          </div>
+      <GroupsLayout
+        createGroup={
           <button type="button" className="create-group-trigger" disabled>
             + <span>New Group</span>
           </button>
-        </header>
-        <GroupCardsSkeleton />
-        <section className="new-group-card">
-          <h3>A place for every shared expense</h3>
-          <p>Trips, rent, dinners, and everything in between.</p>
-          <button type="button" className="create-group-trigger" disabled>
-            + <span>New Group</span>
-          </button>
-        </section>
-        <div className="mobile-balance-summary mt-7">
-          <BalanceSummarySkeleton />
-        </div>
-      </main>
+        }
+        groups={<GroupCardsSkeleton />}
+        balance={<BalanceSummarySkeleton />}
+      />
     );
   } else if (pathname === "/profile") {
     page = (
