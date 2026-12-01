@@ -21,7 +21,7 @@ function App() {
 
   const showShell =
     Boolean(userInfo) ||
-    (isInitializing && !["/login", "/signup"].includes(location.pathname));
+    (isInitializing && !["/", "/login", "/signup"].includes(location.pathname));
 
   const routesObject = routeObject(userInfo);
 
