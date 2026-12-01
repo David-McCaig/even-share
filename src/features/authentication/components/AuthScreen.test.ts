@@ -6,10 +6,20 @@ import AuthScreen from "./AuthScreen";
 
 const noop = () => {};
 function render(signup = false, busy = false) {
-  return renderToStaticMarkup(createElement(StaticRouter, { location: signup ? "/signup" : "/login" }, createElement(AuthScreen, {
-    signup, busy, error: "Authentication failed", onSubmit: noop, onGoogle: noop,
-    onGuest: noop,
-  })));
+  return renderToStaticMarkup(
+    createElement(
+      StaticRouter,
+      { location: signup ? "/signup" : "/login" },
+      createElement(AuthScreen, {
+        signup,
+        busy,
+        error: "Authentication failed",
+        onSubmit: noop,
+        onGoogle: noop,
+        onGuest: noop,
+      }),
+    ),
+  );
 }
 
 test("login preserves distinct email, Google, and guest actions and exposes errors", () => {
@@ -28,5 +38,7 @@ test("signup offers account creation with the correct password autofill and logi
   expect(html).toContain('href="/login"');
   expect(html).toContain('aria-busy="true"');
   expect(html).toContain('disabled=""');
-  expect(html).toContain('type="button" class="auth-button auth-guest" disabled=""');
+  expect(html).toContain(
+    'type="button" class="auth-button auth-guest" disabled=""',
+  );
 });

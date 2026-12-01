@@ -12,16 +12,27 @@ export default function SignUp() {
   useScrollToTop();
   const { googleSignIn } = useGoogleSignIn(setAuthenticating, setErrorMessage);
   useGoogleGetSignInResult(setAuthenticating);
-  const { passwordErrorMessage, signUpEmailPassword } = useSignUpEmailPassword(setAuthenticating);
-  const { guestLoginClick, guestErrorMessage } = useGuestSignIn(setAuthenticating);
+  const { passwordErrorMessage, signUpEmailPassword } =
+    useSignUpEmailPassword(setAuthenticating);
+  const { guestLoginClick, guestErrorMessage } =
+    useGuestSignIn(setAuthenticating);
   return (
     <AuthScreen
       signup
       busy={authenticating}
       error={errorMessage || guestErrorMessage || passwordErrorMessage}
-      onSubmit={values => { setErrorMessage(""); void signUpEmailPassword(values); }}
-      onGuest={() => { setErrorMessage(""); guestLoginClick(); }}
-      onGoogle={() => { setErrorMessage(""); void googleSignIn(); }}
+      onSubmit={(values) => {
+        setErrorMessage("");
+        void signUpEmailPassword(values);
+      }}
+      onGuest={() => {
+        setErrorMessage("");
+        guestLoginClick();
+      }}
+      onGoogle={() => {
+        setErrorMessage("");
+        void googleSignIn();
+      }}
     />
   );
 }

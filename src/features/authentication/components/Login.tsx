@@ -12,14 +12,22 @@ export default function Login() {
   useScrollToTop();
   const { googleSignIn } = useGoogleSignIn(setAuthenticating, setErrorMessage);
   useGoogleGetSignInResult(setAuthenticating);
-  const { passwordErrorMessage, signInWithEmailPassword } = useSignInEmailPassword(setAuthenticating);
-  const { guestLoginClick, guestErrorMessage } = useGuestSignIn(setAuthenticating);
+  const { passwordErrorMessage, signInWithEmailPassword } =
+    useSignInEmailPassword(setAuthenticating);
+  const { guestLoginClick, guestErrorMessage } =
+    useGuestSignIn(setAuthenticating);
   return (
     <AuthScreen
       busy={authenticating}
       error={errorMessage || guestErrorMessage || passwordErrorMessage}
-      onSubmit={values => { setErrorMessage(""); void signInWithEmailPassword(values); }}
-      onGoogle={() => { setErrorMessage(""); void googleSignIn(); }}
+      onSubmit={(values) => {
+        setErrorMessage("");
+        void signInWithEmailPassword(values);
+      }}
+      onGoogle={() => {
+        setErrorMessage("");
+        void googleSignIn();
+      }}
       onGuest={guestLoginClick}
     />
   );

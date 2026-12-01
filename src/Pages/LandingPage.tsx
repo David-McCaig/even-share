@@ -1,4 +1,4 @@
-import Landing from '../features/landingpage';
+import Landing from "../features/landingpage";
 
 export default function LandingPage() {
   return <Landing />;
