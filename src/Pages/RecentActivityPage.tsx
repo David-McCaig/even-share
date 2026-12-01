@@ -1,3 +1,5 @@
+import RecentActivityLayout from "../Components/RecentActivityLayout";
+import { RowsSkeleton } from "../Components/Skeleton";
 import { useAppSelector } from "../hooks/reduxTypeScriptHooks";
 import { selectUser } from "../features/authentication/userSlice";
 import { useFetchUserGroupsQuery } from "../features/groupexpense/groupexpenseTableSlice";
@@ -15,14 +17,23 @@ function RecentActivityPage() {
   const {
     currentData: recentActivity,
     fulfilledTimeStamp,
-    isLoading,
+    isFetching: firstPageFetching,
     isError: recentActivityisError,
     error: recentActivityError,
   } = useFetchRecentActivityQuery(email);
 
   const [fetchNextPage] = useLazyFetchRecentActivityPaginationQuery();
-  const { expenses: expensesArray, hasMore, isFetching, error: pageError, showMore } = usePagination(
-    email, recentActivity, request => fetchNextPage(request).unwrap(), fulfilledTimeStamp
+  const {
+    expenses: expensesArray,
+    hasMore,
+    isFetching,
+    error: pageError,
+    showMore,
+  } = usePagination(
+    email,
+    recentActivity,
+    (request) => fetchNextPage(request).unwrap(),
+    fulfilledTimeStamp,
   );
 
   //error handling
@@ -38,24 +49,42 @@ function RecentActivityPage() {
   }
 
   return (
-    <section className="w-full recent-activity-page">
-      <header className="activity-page-heading"><h1>Recent Activity</h1><p>A clear view of what’s been shared.</p></header>
-      <ExpenseList expenses={expensesArray} showGroupName isLoading={isLoading} emptyMessage="Your shared expenses will appear here." />
-      {pageError && <p role="alert">Unable to load more activity. Please try again.</p>}
-      {hasMore && <div className="pagination-actions">
-        <Button
-          variant="ghost"
-          onClick={showMore}
-          disabled={isFetching}
-        >
-          {isFetching ? "Loading..." : "Show more"}
-        </Button>
-      </div>}
-      <div className="mobile-balance-summary mt-7">
-        <BalanceSummary />
-      </div>
-      <div className="h-4"></div>
-    </section>
+    <RecentActivityLayout
+      expenses={
+        <ExpenseList
+          expenses={expensesArray}
+          showGroupName
+          isLoading={firstPageFetching && !recentActivity}
+          emptyMessage="Your shared expenses will appear here."
+          pagination={
+            <>
+              <div className="pagination-skeleton [&:empty]:hidden">
+                {isFetching && (
+                  <RowsSkeleton count={2} label="Loading more expenses…" />
+                )}
+              </div>
+              {pageError && (
+                <p role="alert">
+                  Unable to load more activity. Please try again.
+                </p>
+              )}
+              {hasMore && (
+                <div className="pagination-actions flex justify-center py-5 px-0 [&_button]:text-[var(--accent)] [&_button]:text-[12px]">
+                  <Button
+                    variant="ghost"
+                    onClick={showMore}
+                    disabled={isFetching}
+                  >
+                    {isFetching ? "Loading..." : "Show more"}
+                  </Button>
+                </div>
+              )}
+            </>
+          }
+        />
+      }
+      balance={<BalanceSummary />}
+    />
   );
 }
 
