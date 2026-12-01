@@ -1,8 +1,8 @@
 import {
   ContributionDetailsSkeleton,
   LoadingSkeleton,
-  Skeleton,
 } from "../../../Components/Skeleton";
+import { Skeleton } from "../../../Components/ui/skeleton";
 import type { ReactNode } from "react";
 import GroupCardLayout from "./GroupCardLayout";
 import { Plane, Home, Users } from "lucide-react";
@@ -38,7 +38,7 @@ function GroupContributionsCard({
       subtitle={subtitle}
       total={
         isLoading ? (
-          <Skeleton className="skeleton-contribution-total" />
+          <Skeleton className="h-[1.55em] w-20" />
         ) : (
           `$${total.toFixed(2)}`
         )
@@ -48,7 +48,7 @@ function GroupContributionsCard({
       {isLoading ? (
         <LoadingSkeleton
           label="Loading group contributions…"
-          className="contribution-details-skeleton"
+          className="contents [&>div]:contents"
         >
           <ContributionDetailsSkeleton compact={compact} />
         </LoadingSkeleton>

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { LoadingSkeleton, Skeleton } from "../../../Components/Skeleton";
+import { Skeleton } from "../../../Components/ui/skeleton";
 import type { UserGroup } from "../../../types";
 
 export default function GroupExpenseHeader({
@@ -18,16 +18,22 @@ export default function GroupExpenseHeader({
       </div>
       <header className="group-page-heading">
         <p className="eyebrow">Shared expenses</p>
-        {isLoading ? (
-          <LoadingSkeleton label="Loading group name…">
-            <Skeleton className="skeleton-group-title" />
-          </LoadingSkeleton>
-        ) : (
-          <h1>{group?.user_group_name || "Group"}</h1>
-        )}
+        <h1
+          aria-busy={isLoading || undefined}
+          className={isLoading ? "flex min-h-[1.25em] items-center" : undefined}
+        >
+          {isLoading ? (
+            <>
+              <span className="sr-only">Loading group name…</span>
+              <Skeleton className="h-[0.85em] w-[12ch] max-w-full" />
+            </>
+          ) : (
+            group?.user_group_name || "Group"
+          )}
+        </h1>
         <p>
           {isLoading ? (
-            <Skeleton className="skeleton-member-count inline-skeleton" />
+            <Skeleton className="!mx-0 inline-block h-[0.8em] w-[9ch] align-baseline" />
           ) : (
             `${group?.user_group_email?.length ?? 0} members`
           )}{" "}

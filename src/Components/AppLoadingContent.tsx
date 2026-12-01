@@ -6,9 +6,9 @@ import {
   GroupCardsSkeleton,
   RowsSkeleton,
   LoadingSkeleton,
-  Skeleton,
   BalanceGroupsSkeleton,
 } from "./Skeleton";
+import { Skeleton } from "./ui/skeleton";
 import { Button } from "./ui/button";
 import BalanceSummaryColumn from "../features/balancesummary/Component/BalanceSummaryColumn";
 import GroupExpenseHeader from "../features/groupexpense/Components/GroupExpenseHeader";
@@ -70,13 +70,13 @@ export default function AppLoadingContent({ pathname }: { pathname: string }) {
           <div className="mt-6">
             <p className="text-left text-lg">Username</p>
             <LoadingSkeleton label="Loading username…">
-              <Skeleton className="skeleton-profile-input" />
+              <Skeleton className="mt-1 h-10 w-full" />
             </LoadingSkeleton>
           </div>
           <div className="mt-4">
             <p className="text-left text-lg">Email</p>
             <LoadingSkeleton label="Loading email…">
-              <Skeleton className="skeleton-profile-input" />
+              <Skeleton className="mt-1 h-10 w-full" />
             </LoadingSkeleton>
           </div>
           <Button className="w-full mt-8" type="button" disabled>

@@ -1,4 +1,5 @@
-import { LoadingSkeleton, Skeleton } from "./Skeleton";
+import { LoadingSkeleton } from "./Skeleton";
+import { Skeleton } from "./ui/skeleton";
 import { Fragment, useState } from "react";
 import { useFetchUserGroupsQuery } from "../features/groupexpense/groupexpenseTableSlice";
 import { useAppSelector } from "../hooks/reduxTypeScriptHooks";
@@ -43,7 +44,7 @@ function DropDownMenu({ groupOnChange }: SelectMenuProps) {
                 <span className="ml-3 block truncate">
                   {isLoading ? (
                     <LoadingSkeleton label="Loading groups…">
-                      <Skeleton className="skeleton-title" />
+                      <Skeleton className="h-[18px] w-[65%] max-w-[220px]" />
                     </LoadingSkeleton>
                   ) : isError ? (
                     "Unable to load groups"

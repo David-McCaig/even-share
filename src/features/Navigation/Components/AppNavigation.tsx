@@ -1,4 +1,5 @@
-import { LoadingSkeleton, Skeleton } from "../../../Components/Skeleton";
+import { LoadingSkeleton } from "../../../Components/Skeleton";
+import { Skeleton } from "../../../Components/ui/skeleton";
 import { NavLink, Link, useLocation, useNavigate } from "react-router-dom";
 import {
   LayoutDashboard,
@@ -75,10 +76,13 @@ function AppNavigation({
             {(isInitializing || isLoading) && (
               <LoadingSkeleton
                 label="Loading group navigation…"
-                className="sidebar-groups-skeleton"
+                className="[&>div>span]:mx-2.5 [&>div>span]:my-4 [&>div>span]:h-[14px]"
               >
                 {[0, 1, 2].map((index) => (
-                  <Skeleton key={index} className="skeleton-title" />
+                  <Skeleton
+                    key={index}
+                    className="h-[18px] w-[65%] max-w-[220px]"
+                  />
                 ))}
               </LoadingSkeleton>
             )}
@@ -103,9 +107,9 @@ function AppNavigation({
         </nav>
         {isInitializing ? (
           <div className="sidebar-account">
-            <LoadingSkeleton label="Loading your account…">
-              <Skeleton className="skeleton-title" />
-              <Skeleton className="skeleton-detail" />
+            <LoadingSkeleton label="Loading your account…" className="w-40">
+              <Skeleton className="h-[18px] w-[65%] max-w-[220px]" />
+              <Skeleton className="mt-2.5 h-3 w-[45%] max-w-[150px]" />
             </LoadingSkeleton>
           </div>
         ) : (
