@@ -4,10 +4,12 @@ import type { BalanceSummary } from "../../../types";
 import { useGroupExpenses } from "./useGroupExpenses";
 
 export const useCalculateAllBalanceSummary = () => {
-  const { user, groups, queries } = useGroupExpenses();
+  const { user, groups, queries, groupsLoading, groupsError } = useGroupExpenses();
   return useMemo(() => {
     const allBalanceSummary: BalanceSummary[] = [];
     const balanceErrors: Record<string, string> = {};
+    if (groupsError) balanceErrors.groups = "Unable to load your groups’ balances.";
+    const pendingGroups = groups?.filter((_, index) => !queries[index]?.data && !queries[index]?.isError) ?? [];
     groups?.forEach((group, index) => {
       const result = queries[index];
       if (result?.isError) {
@@ -23,6 +25,6 @@ export const useCalculateAllBalanceSummary = () => {
         balanceErrors[group.id] = `${group.user_group_name}: ${(error as Error).message}`;
       }
     });
-    return { allBalanceSummary, balanceErrors };
-  }, [groups, queries, user.displayName, user.email]);
+    return { allBalanceSummary, balanceErrors, pendingGroups, groupsLoading };
+  }, [groups, queries, groupsLoading, groupsError, user.displayName, user.email]);
 };

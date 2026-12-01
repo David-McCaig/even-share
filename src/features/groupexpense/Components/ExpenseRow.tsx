@@ -28,7 +28,7 @@ function ExpenseRow({
   return (
     <article className="expense-row">
       <span className="expense-icon" aria-hidden="true">{selectExpenseIcon(expense.user_expense_description)}</span>
-      <div className="expense-description"><h3>{expense.user_expense_description}</h3><p>{groupName && <><span className="expense-group-name">{groupName}</span> <span aria-hidden="true">·</span> </>}{paidBy} <span aria-hidden="true">·</span> {getFormattedDate(expense.created_at.seconds, expense.created_at.nanoseconds)}{expense.settled_up && <span className="expense-settled-pill">Settled</span>}</p></div>
+      <div className="expense-description"><h3>{expense.user_expense_description}</h3><p>{groupName && <span className="expense-group-meta"><span className="expense-group-name">{groupName}</span> <span aria-hidden="true">·</span> </span>}{paidBy} <span aria-hidden="true">·</span> {getFormattedDate(expense.created_at.seconds, expense.created_at.nanoseconds)}{expense.settled_up && <span className="expense-settled-pill">Settled</span>}</p></div>
       <strong className="expense-amount">${expense.user_expense_amount.toFixed(2)}</strong>
       <div className="expense-actions">
       {expense.settled_up === false && onDelete && <DropdownMenu>

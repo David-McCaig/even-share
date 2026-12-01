@@ -9,7 +9,7 @@ import { recentActivityApi as balanceApi } from "../balanceSummarySlice";
 export function useGroupExpenses() {
   const user = useAppSelector(selectUser);
   const dispatch = useAppDispatch();
-  const { currentData: groups } = useFetchUserGroupsQuery(user.email);
+  const { currentData: groups, isLoading: groupsLoading, isError: groupsError } = useFetchUserGroupsQuery(user.email);
   const ids = useMemo(() => groups?.map(group => group.id) ?? [], [groups]);
   const selectQueries = useMemo(() => createSelector(
     ids.map(id => balanceApi.endpoints.fetchExpensesForBalanceSummaryGroup.select(id)),
@@ -22,5 +22,5 @@ export function useGroupExpenses() {
     return () => subscriptions.forEach(subscription => subscription.unsubscribe());
   }, [dispatch, ids]);
 
-  return { user, groups, queries };
+  return { user, groups, queries, groupsLoading, groupsError };
 }

@@ -1,3 +1,4 @@
+import { GroupCardsSkeleton } from "../../Components/Skeleton";
 import { Link } from "react-router-dom";
 import GroupCards from "./Components/GroupCards";
 import { useAppSelector } from "../../hooks/reduxTypeScriptHooks";
@@ -17,9 +18,9 @@ function DashBoard() {
       <BalanceSummaryAllGroups overview />
       <div className="dashboard-columns">
         <section id="active-groups" className="dashboard-groups">
-          <div className="section-heading"><h2>Active Groups <span>{groups?.length ?? 0}</span></h2><Link to="/groups">View all</Link></div>
-          {isLoading ? <p className="empty-state" role="status">Loading your groups…</p> : isError ? <p className="empty-state" role="alert">Unable to load your groups. Please try again later.</p> : !groups?.length ? <div className="empty-state"><h3>A fresh start for shared expenses</h3><p>Create a group to split a trip, a home, or the everyday.</p><CreateGroupModal /></div> : (
-            <GroupCards groups={groups} compact />
+          <div className="section-heading"><h2>Active Groups {groups && <span>{groups.length}</span>}</h2><Link to="/groups">View all</Link></div>
+          {isLoading ? <GroupCardsSkeleton showBalanceLabel={false} /> : isError ? <p className="empty-state" role="alert">Unable to load your groups. Please try again later.</p> : !groups?.length ? <div className="empty-state"><h3>A fresh start for shared expenses</h3><p>Create a group to split a trip, a home, or the everyday.</p><CreateGroupModal /></div> : (
+            <GroupCards groups={groups} compact showBalanceLabel={false} />
           )}
         </section>
         <section className="dashboard-activity">

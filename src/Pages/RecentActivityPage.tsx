@@ -1,3 +1,4 @@
+import { RowsSkeleton } from "../Components/Skeleton";
 import { useAppSelector } from "../hooks/reduxTypeScriptHooks";
 import { selectUser } from "../features/authentication/userSlice";
 import { useFetchUserGroupsQuery } from "../features/groupexpense/groupexpenseTableSlice";
@@ -15,7 +16,7 @@ function RecentActivityPage() {
   const {
     currentData: recentActivity,
     fulfilledTimeStamp,
-    isLoading,
+    isFetching: firstPageFetching,
     isError: recentActivityisError,
     error: recentActivityError,
   } = useFetchRecentActivityQuery(email);
@@ -40,7 +41,8 @@ function RecentActivityPage() {
   return (
     <section className="w-full recent-activity-page">
       <header className="activity-page-heading"><h1>Recent Activity</h1><p>A clear view of what’s been shared.</p></header>
-      <ExpenseList expenses={expensesArray} showGroupName isLoading={isLoading} emptyMessage="Your shared expenses will appear here." />
+      <ExpenseList expenses={expensesArray} showGroupName isLoading={firstPageFetching && !recentActivity} emptyMessage="Your shared expenses will appear here." />
+      <div className="pagination-skeleton">{isFetching && <RowsSkeleton count={2} label="Loading more expenses…" />}</div>
       {pageError && <p role="alert">Unable to load more activity. Please try again.</p>}
       {hasMore && <div className="pagination-actions">
         <Button

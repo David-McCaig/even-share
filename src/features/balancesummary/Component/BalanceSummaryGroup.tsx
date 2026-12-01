@@ -1,3 +1,4 @@
+import { BalanceGroupsSkeleton } from "../../../Components/Skeleton";
 import { useCalculateBalanceSummary } from "../hooks/useCalculateBalanceSummary";
 import { useAppSelector } from "../../../hooks/reduxTypeScriptHooks";
 import BalanceGroup from "./BalanceGroup";
@@ -8,7 +9,7 @@ import { useFetchExpensesForBalanceSummaryGroupQuery } from "../balanceSummarySl
 function BalanceSummaryGroup() {
   const { groupId } = useAppSelector((state) => state.groupId.groupId);
   const { balanceArray, balanceError, isLoading } = useCalculateBalanceSummary(groupId);
-  const { isFetching, isError } = useFetchExpensesForBalanceSummaryGroupQuery(groupId);
+  const { isError } = useFetchExpensesForBalanceSummaryGroupQuery(groupId);
   const user = useAppSelector(selectUser);
   const { data: groups } = useFetchUserGroupsQuery(user.email);
   const name = groups?.find(group => group.id === groupId)?.user_group_name || "This group";
@@ -16,7 +17,7 @@ function BalanceSummaryGroup() {
   return (
     <article className="group-balance-summary">
       <div className="section-heading"><h2>Your Balance</h2></div>
-      <div className="balance-breakdown-list">{balanceError || isError ? <p role="alert">{balanceError || "Unavailable"}</p> : isLoading || isFetching ? <p role="status">Loading…</p> : <BalanceGroup name={name} balances={balanceArray} />}</div>
+      <div className="balance-breakdown-list">{balanceError || isError ? <p role="alert">{balanceError || "Unavailable"}</p> : isLoading ? <BalanceGroupsSkeleton groupCount={1} /> : <BalanceGroup name={name} balances={balanceArray} />}</div>
     </article>
   );
 }

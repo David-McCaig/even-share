@@ -1,3 +1,4 @@
+import { RowsSkeleton } from "../../../Components/Skeleton";
 import { Link } from "react-router-dom";
 import { selectUser } from "../../authentication/userSlice";
 import { useFetchUserGroupsQuery } from "../groupexpenseTableSlice";
@@ -63,7 +64,7 @@ function SettleUpExpenseModal() {
             </DialogDescription>
           </DialogHeader>
           <div className="settlement-payments">
-            {balanceError ? <p role="alert">{balanceError}</p> : isLoading ? <p role="status">Loading balances…</p> : balanceArray[0]?.userString !== "All people are settled up" ? (
+            {balanceError ? <p role="alert">{balanceError}</p> : isLoading ? <RowsSkeleton label="Loading balances…" count={2} /> : balanceArray[0]?.userString !== "All people are settled up" ? (
               balanceArray?.map((statement, i) => (
                 <div key={i} className="settlement-payment">
                   <div className="settlement-avatars" aria-hidden="true">
@@ -108,7 +109,7 @@ function SettleUpExpenseModal() {
             <DialogDescription>Choose a group to review its balances before recording a settlement.</DialogDescription>
           </DialogHeader>
           <div className="settlement-group-list">
-            {groupsLoading ? <p role="status">Loading your groups…</p> : groupsError ? <p role="alert">Unable to load your groups. Please try again later.</p> : !groups?.length ? <p>Create a group and add shared expenses to get started.</p> : groups.map(group => <Link className="settlement-group-option" key={group.id} to={`/group/${group.id}`}><Users size={20} aria-hidden="true" /><span>{group.user_group_name}<small>{group.user_group_email?.length ?? 0} members</small></span><ArrowRight size={18} aria-hidden="true" /></Link>)}
+            {groupsLoading ? <RowsSkeleton label="Loading your groups…" count={3} /> : groupsError ? <p role="alert">Unable to load your groups. Please try again later.</p> : !groups?.length ? <p>Create a group and add shared expenses to get started.</p> : groups.map(group => <Link className="settlement-group-option" key={group.id} to={`/group/${group.id}`}><Users size={20} aria-hidden="true" /><span>{group.user_group_name}<small>{group.user_group_email?.length ?? 0} members</small></span><ArrowRight size={18} aria-hidden="true" /></Link>)}
           </div>
           <DialogFooter><DialogClose asChild><Button variant="outline">Cancel</Button></DialogClose></DialogFooter>
         </DialogContent>

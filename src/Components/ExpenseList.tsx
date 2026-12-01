@@ -1,3 +1,4 @@
+import { RowsSkeleton } from "./Skeleton";
 import { useAppSelector } from "../hooks/reduxTypeScriptHooks";
 import { selectUser } from "../features/authentication/userSlice";
 import { useDeleteExpenseGroupMutation, useFetchUserGroupsQuery } from "../features/groupexpense/groupexpenseTableSlice";
@@ -36,6 +37,6 @@ export default function ExpenseList({ expenses, groupId, showGroupName = false, 
         } : undefined}
       />;
     })}
-    {!expenses.length && <p className="empty-state" role="status">{isLoading ? "Loading expenses…" : emptyMessage}</p>}
+    {isLoading ? <RowsSkeleton /> : !expenses.length && <p className="empty-state" role="status">{emptyMessage}</p>}
   </div>;
 }

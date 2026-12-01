@@ -1,3 +1,4 @@
+import { LoadingSkeleton, Skeleton } from "./Skeleton";
 import { Fragment, useState } from "react";
 import { useFetchUserGroupsQuery } from "../features/groupexpense/groupexpenseTableSlice";
 import { useAppSelector } from "../hooks/reduxTypeScriptHooks";
@@ -18,8 +19,7 @@ function DropDownMenu({ groupOnChange }: SelectMenuProps) {
   
   const userInfo = useAppSelector(selectUser);
   const userEmail = userInfo?.email;
-  const { data } =   useFetchUserGroupsQuery(userEmail);
-console.log(data)
+  const { data, isLoading, isError } = useFetchUserGroupsQuery(userEmail);
   const [selected, setSelected] = useState({
     user_group_name: "Group Name",
     user_group_email: [],
@@ -28,6 +28,7 @@ console.log(data)
 
   return (
     <Listbox
+      disabled={isLoading || isError}
       value={selected}
       onChange={(value) => {
         setSelected(value);
@@ -41,7 +42,7 @@ console.log(data)
             <Listbox.Button className="relative w-full cursor-default rounded-md bg-white py-1.5 pl-3 pr-10 text-left text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 focus:outline-none focus:ring-2 focus:ring-gray-900 sm:text-sm sm:leading-6">
               <span className="flex items-center">
                 <span className="ml-3 block truncate">
-                  {selected.user_group_name || "Group Name"}
+                  {isLoading ? <LoadingSkeleton label="Loading groups…"><Skeleton className="skeleton-title" /></LoadingSkeleton> : isError ? "Unable to load groups" : selected.user_group_name || "Group Name"}
                 </span>
               </span>
               <span className="pointer-events-none absolute inset-y-0 right-0 ml-3 flex items-center pr-2">

@@ -1,3 +1,4 @@
+import AppLoadingContent from "./Components/AppLoadingContent";
 import "./App.css";
 import { useLocation } from "react-router";
 import { Routes, Route } from "react-router";
@@ -18,33 +19,32 @@ function App() {
 
   const location = useLocation();
 
-  // Preserve the requested URL until Firebase resolves the saved session.
-  if (isInitializing) return <div className="min-h-screen flex items-center justify-center" role="status">Loading your session…</div>;
+  const showShell = Boolean(userInfo) || (isInitializing && !["/login", "/signup"].includes(location.pathname));
 
   const routesObject = routeObject(userInfo);
 
   return (
-    <div className={userInfo ? "app-shell" : "w-full h-full text-primary-font-color"}>
-      {userInfo && (
-        <AppHeader />
+    <div className={showShell ? "app-shell" : "w-full h-full text-primary-font-color"}>
+      {showShell && (
+        <AppHeader isInitializing={isInitializing} />
       )}
 
       <div
         className={
-          location.pathname === "/"
+          location.pathname === "/" && !showShell
             ? "m-auto h-full"
-            : userInfo ? "app-layout" : "flex m-auto h-full max-w-5xl"
+            : showShell ? "app-layout" : "flex m-auto h-full max-w-5xl"
         }
       >
-        {userInfo && (
-          <AppNavigation />
+        {showShell && (
+          <AppNavigation isInitializing={isInitializing} />
         )}
-        <Routes>
+        {isInitializing && showShell ? <AppLoadingContent pathname={location.pathname} /> : <Routes>
           {routesObject.map((route) => (
             <Route key={route?.id} path={route?.path} element={route?.element} />
           ))}
-        </Routes>
-        {userInfo && location.pathname !== "/dashboard" && (
+        </Routes>}
+        {userInfo && !isInitializing && location.pathname !== "/dashboard" && (
           <BalanceSummaryColumn>
             <BalanceSummary />
           </BalanceSummaryColumn>
