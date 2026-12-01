@@ -1,3 +1,4 @@
+import GroupExpenseLayout from "../../Components/GroupExpenseLayout";
 import GroupExpenseHeader from "./Components/GroupExpenseHeader";
 import { RowsSkeleton } from "../../Components/Skeleton";
 import { useParams } from "react-router";
@@ -67,52 +68,49 @@ function Index() {
     );
   }
   return (
-    <>
-      <article className="w-full group-expenses-page">
-        <GroupExpenseHeader group={group} isLoading={groupsLoading} />
-        {(balanceExpenses || contributionsFetching) && (
-          <div className="group-contributions">
-            <GroupContributionsCard
-              isLoading={contributionsFetching && !balanceExpenses}
-              groupName="Group contributions"
-              contributions={contributions.map((data) => ({
-                name: data.user_expense_name,
-                amount: data.user_expense_amount,
-              }))}
-            />
-          </div>
-        )}
-        <div className="mobile-balance-summary">
-          <BalanceSummary />
-        </div>
-        <section className="expense-list-section">
-          <div className="section-heading">
-            <h2>Expenses</h2>
-          </div>
-          <ExpenseList
-            expenses={groupExpenses}
-            groupId={id}
-            isLoading={firstPageFetching && !groupExpensesData}
-            emptyMessage="No expenses yet. Add the first one to get started."
+    <GroupExpenseLayout
+      header={<GroupExpenseHeader group={group} isLoading={groupsLoading} />}
+      contributions={
+        (balanceExpenses || contributionsFetching) && (
+          <GroupContributionsCard
+            isLoading={contributionsFetching && !balanceExpenses}
+            groupName="Group contributions"
+            contributions={contributions.map((data) => ({
+              name: data.user_expense_name,
+              amount: data.user_expense_amount,
+            }))}
           />
-        </section>
-        <div className="pagination-skeleton">
-          {isFetching && (
-            <RowsSkeleton count={2} label="Loading more expenses…" />
-          )}
-        </div>
-        {pageError && (
-          <p role="alert">Unable to load more expenses. Please try again.</p>
-        )}
-        {hasMore && (
-          <div className="pagination-actions">
-            <Button variant="ghost" onClick={showMore} disabled={isFetching}>
-              {isFetching ? "Loading..." : "Show more"}
-            </Button>
+        )
+      }
+      balance={<BalanceSummary />}
+      expenses={
+        <ExpenseList
+          expenses={groupExpenses}
+          groupId={id}
+          isLoading={firstPageFetching && !groupExpensesData}
+          emptyMessage="No expenses yet. Add the first one to get started."
+        />
+      }
+      pagination={
+        <>
+          <div className="pagination-skeleton">
+            {isFetching && (
+              <RowsSkeleton count={2} label="Loading more expenses…" />
+            )}
           </div>
-        )}
-      </article>{" "}
-    </>
+          {pageError && (
+            <p role="alert">Unable to load more expenses. Please try again.</p>
+          )}
+          {hasMore && (
+            <div className="pagination-actions">
+              <Button variant="ghost" onClick={showMore} disabled={isFetching}>
+                {isFetching ? "Loading..." : "Show more"}
+              </Button>
+            </div>
+          )}
+        </>
+      }
+    />
   );
 }
 

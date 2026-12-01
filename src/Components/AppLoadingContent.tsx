@@ -1,3 +1,5 @@
+import RecentActivityLayout from "./RecentActivityLayout";
+import GroupExpenseLayout from "./GroupExpenseLayout";
 import DashboardLayout from "./DashboardLayout";
 import GroupsLayout from "./GroupsLayout";
 import {
@@ -85,42 +87,33 @@ export default function AppLoadingContent({ pathname }: { pathname: string }) {
     );
   } else if (group) {
     page = (
-      <main className="group-expenses-page">
-        <GroupExpenseHeader isLoading />
-        <div className="group-contributions">
+      <GroupExpenseLayout
+        header={<GroupExpenseHeader isLoading />}
+        contributions={
           <GroupContributionsCard
             groupName="Group contributions"
             contributions={[]}
             isLoading
           />
-        </div>
-        <div className="mobile-balance-summary">
-          <BalanceSummarySkeleton group />
-        </div>
-        <section className="expense-list-section">
-          <div className="section-heading">
-            <h2>Expenses</h2>
-          </div>
+        }
+        balance={<BalanceSummarySkeleton group />}
+        expenses={
           <div className="expense-list">
             <RowsSkeleton />
           </div>
-        </section>
-      </main>
+        }
+      />
     );
   } else {
     page = (
-      <main className="recent-activity-page">
-        <header className="activity-page-heading">
-          <h1>Recent Activity</h1>
-          <p>A clear view of what’s been shared.</p>
-        </header>
-        <div className="expense-list">
-          <RowsSkeleton />
-        </div>
-        <div className="mobile-balance-summary mt-7">
-          <BalanceSummarySkeleton />
-        </div>
-      </main>
+      <RecentActivityLayout
+        expenses={
+          <div className="expense-list">
+            <RowsSkeleton />
+          </div>
+        }
+        balance={<BalanceSummarySkeleton />}
+      />
     );
   }
 

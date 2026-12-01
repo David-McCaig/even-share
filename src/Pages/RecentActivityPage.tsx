@@ -1,3 +1,4 @@
+import RecentActivityLayout from "../Components/RecentActivityLayout";
 import { RowsSkeleton } from "../Components/Skeleton";
 import { useAppSelector } from "../hooks/reduxTypeScriptHooks";
 import { selectUser } from "../features/authentication/userSlice";
@@ -48,37 +49,36 @@ function RecentActivityPage() {
   }
 
   return (
-    <section className="w-full recent-activity-page">
-      <header className="activity-page-heading">
-        <h1>Recent Activity</h1>
-        <p>A clear view of what’s been shared.</p>
-      </header>
-      <ExpenseList
-        expenses={expensesArray}
-        showGroupName
-        isLoading={firstPageFetching && !recentActivity}
-        emptyMessage="Your shared expenses will appear here."
-      />
-      <div className="pagination-skeleton">
-        {isFetching && (
-          <RowsSkeleton count={2} label="Loading more expenses…" />
-        )}
-      </div>
-      {pageError && (
-        <p role="alert">Unable to load more activity. Please try again.</p>
-      )}
-      {hasMore && (
-        <div className="pagination-actions">
-          <Button variant="ghost" onClick={showMore} disabled={isFetching}>
-            {isFetching ? "Loading..." : "Show more"}
-          </Button>
-        </div>
-      )}
-      <div className="mobile-balance-summary mt-7">
-        <BalanceSummary />
-      </div>
-      <div className="h-4"></div>
-    </section>
+    <RecentActivityLayout
+      expenses={
+        <ExpenseList
+          expenses={expensesArray}
+          showGroupName
+          isLoading={firstPageFetching && !recentActivity}
+          emptyMessage="Your shared expenses will appear here."
+        />
+      }
+      balance={<BalanceSummary />}
+      pagination={
+        <>
+          <div className="pagination-skeleton">
+            {isFetching && (
+              <RowsSkeleton count={2} label="Loading more expenses…" />
+            )}
+          </div>
+          {pageError && (
+            <p role="alert">Unable to load more activity. Please try again.</p>
+          )}
+          {hasMore && (
+            <div className="pagination-actions">
+              <Button variant="ghost" onClick={showMore} disabled={isFetching}>
+                {isFetching ? "Loading..." : "Show more"}
+              </Button>
+            </div>
+          )}
+        </>
+      }
+    />
   );
 }
 
