@@ -6,7 +6,7 @@ Once logged into the app, users can effortlessly record their expenses, and Even
 
 To further enhance user experience, pagination has been implemented, reducing page loading times and minimizing the amount of data fetched from Firebase. Moreover, the application benefits from the use of Typescript, ensuring a smooth runtime experience by preventing runtime issues.
 
-![Home Page Screenshot](https://res.cloudinary.com/dui1zm17r/image/upload/v1695007503/Github/image_1_iucg11.png)
+![EvenShare desktop dashboard showing shared expense groups, recent activity, and balances](docs/images/dashboard-preview.png)
 
 ## Features
 
