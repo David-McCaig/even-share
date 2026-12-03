@@ -9,9 +9,25 @@ import { Button } from "../../../Components/ui/button";
 import { Input } from "../../../Components/ui/input";
 import { Label } from "@radix-ui/react-dropdown-menu";
 import { toast } from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
+import { LogOut } from "lucide-react";
 
 function Profile() {
   const userInfo = useAppSelector(selectUser);
+  const navigate = useNavigate();
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
+
+  const handleLogout = async () => {
+    setIsLoggingOut(true);
+    try {
+      await getAuth().signOut();
+      navigate("/login");
+    } catch {
+      toast.error("Unable to log out. Please try again.");
+    } finally {
+      setIsLoggingOut(false);
+    }
+  };
 
   const [error, setError] = useState<string | null>(null);
 
@@ -110,6 +126,18 @@ function Profile() {
           Save
         </Button>
       </form>
+      <div className="hidden max-[767px]:block mt-6">
+        <Button
+          type="button"
+          variant="outline"
+          className="w-full min-h-[48px] gap-2 rounded-xl border-[#b7cec3] bg-[#dfede5] font-semibold text-[#245b4a] hover:bg-[#d0e3d8] hover:text-[#194535]"
+          onClick={handleLogout}
+          disabled={isLoggingOut}
+        >
+          <LogOut size={18} aria-hidden="true" />
+          {isLoggingOut ? "Logging out…" : "Log out"}
+        </Button>
+      </div>
     </section>
   );
 }
