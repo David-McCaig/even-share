@@ -23,6 +23,7 @@ import {
   DropdownMenuTrigger,
 } from "../../../Components/ui/dropdown-menu";
 import CreateGroupModal from "./CreateGroupModal";
+import { toast } from "react-hot-toast";
 
 function AppNavigation({
   isInitializing = false,
@@ -47,7 +48,7 @@ function AppNavigation({
         dispatch(logout());
         navigate("/login");
       })
-      .catch((error) => console.error("Error signing out:", error));
+      .catch(() => toast.error("Unable to log out. Please try again."));
   };
 
   return (
